@@ -1,9 +1,11 @@
+import { useEffect, useState } from "react"
 import { Bath, BedDouble, Maximize } from "lucide-react"
 
 import { BlurFade } from "@/components/ui/blur-fade"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
-import { properties, type Property } from "@/data/properties"
+import { properties as fallbackProperties, type Property } from "@/data/properties"
+import { fetchPublicProperties } from "@/lib/db"
 
 function PropertyCard({ property }: { property: Property }) {
   return (
@@ -64,6 +66,32 @@ function PropertyCard({ property }: { property: Property }) {
 }
 
 export function PropertiesSection() {
+  const [list, setList] = useState<Property[]>(fallbackProperties)
+
+  useEffect(() => {
+    let alive = true
+    fetchPublicProperties().then((rows) => {
+      if (!alive || rows.length === 0) return
+      setList(
+        rows.map((r) => ({
+          id: r.id,
+          title: r.title,
+          zone: r.zone,
+          operation: r.operation,
+          price: r.price,
+          m2: r.m2,
+          bedrooms: r.bedrooms,
+          bathrooms: r.bathrooms,
+          image: r.image ?? fallbackProperties[0].image,
+          tag: r.tag ?? undefined,
+        })),
+      )
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
   return (
     <section id="propiedades" className="scroll-mt-20 px-4 py-24 sm:px-6 sm:py-28 lg:px-8">
       <div className="mx-auto max-w-7xl rounded-3xl border border-white/40 bg-background/90 px-4 py-14 shadow-2xl backdrop-blur-md sm:px-8 sm:py-16 lg:px-12">
@@ -81,7 +109,7 @@ export function PropertiesSection() {
         </BlurFade>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {properties.map((p, i) => (
+          {list.map((p, i) => (
             <BlurFade key={p.id} inView direction="up" delay={(i % 4) * 0.08}>
               <PropertyCard property={p} />
             </BlurFade>

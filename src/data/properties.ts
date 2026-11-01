@@ -1,7 +1,7 @@
 export type Operacion = "Compra" | "Arriendo"
 
 export interface Property {
-  id: number
+  id: string
   title: string
   zone: string
   operation: Operacion
@@ -15,7 +15,7 @@ export interface Property {
 
 export const properties: Property[] = [
   {
-    id: 1,
+    id: "1",
     title: "Departamento luminoso junto al metro",
     zone: "Quinta Normal",
     operation: "Compra",
@@ -28,7 +28,7 @@ export const properties: Property[] = [
     tag: "Oportunidad",
   },
   {
-    id: 2,
+    id: "2",
     title: "Casa patrimonial restaurada en Yungay",
     zone: "Santiago Centro",
     operation: "Compra",
@@ -41,7 +41,7 @@ export const properties: Property[] = [
     tag: "Exclusiva",
   },
   {
-    id: 3,
+    id: "3",
     title: "Ático con terraza en Providencia",
     zone: "Providencia",
     operation: "Compra",
@@ -54,7 +54,7 @@ export const properties: Property[] = [
     tag: "Destacada",
   },
   {
-    id: 4,
+    id: "4",
     title: "Departamento nuevo con bodega",
     zone: "Ñuñoa",
     operation: "Compra",
@@ -67,7 +67,7 @@ export const properties: Property[] = [
     tag: "Nuevo",
   },
   {
-    id: 5,
+    id: "5",
     title: "Casa familiar con patio grande",
     zone: "La Florida",
     operation: "Compra",
@@ -79,7 +79,7 @@ export const properties: Property[] = [
       "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop",
   },
   {
-    id: 6,
+    id: "6",
     title: "Loft de diseño en Barrio Italia",
     zone: "Providencia",
     operation: "Arriendo",
@@ -92,7 +92,7 @@ export const properties: Property[] = [
     tag: "Destacada",
   },
   {
-    id: 7,
+    id: "7",
     title: "Amoblado con vista en Sanhattan",
     zone: "Las Condes",
     operation: "Arriendo",
@@ -104,7 +104,7 @@ export const properties: Property[] = [
       "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1200&auto=format&fit=crop",
   },
   {
-    id: 8,
+    id: "8",
     title: "Casa con quincho y piscina",
     zone: "Maipú",
     operation: "Compra",

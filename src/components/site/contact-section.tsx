@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label"
 import { ShimmerButton } from "@/components/ui/shimmer-button"
 import { Textarea } from "@/components/ui/textarea"
 import { WHATSAPP_URL, WhatsAppIcon } from "@/components/site/whatsapp"
+import { submitLead } from "@/lib/db"
 
 interface Errors {
   nombre?: string
@@ -19,10 +20,13 @@ interface Errors {
 export function ContactSection() {
   const [errors, setErrors] = useState<Errors>({})
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState(false)
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const data = new FormData(e.currentTarget)
+    const form = e.currentTarget
+    const data = new FormData(form)
     const nombre = String(data.get("nombre") ?? "").trim()
     const email = String(data.get("email") ?? "").trim()
     const telefono = String(data.get("telefono") ?? "").trim()
@@ -37,7 +41,18 @@ export function ContactSection() {
     if (mensaje.length < 10) next.mensaje = "Describe brevemente qué buscas."
 
     setErrors(next)
-    if (Object.keys(next).length === 0) setSent(true)
+    if (Object.keys(next).length > 0) return
+
+    setSending(true)
+    setSendError(false)
+    const ok = await submitLead({ name: nombre, email, phone: telefono, message: mensaje })
+    setSending(false)
+    if (ok) {
+      setSent(true)
+      form.reset()
+    } else {
+      setSendError(true)
+    }
   }
 
   return (
@@ -162,7 +177,7 @@ export function ContactSection() {
                         id="telefono"
                         name="telefono"
                         type="tel"
-                        placeholder="+34 600 000 000"
+                        placeholder="+56 9 1234 5678"
                         autoComplete="tel"
                         aria-invalid={!!errors.telefono}
                       />
@@ -192,13 +207,20 @@ export function ContactSection() {
                     type="submit"
                     background="#C6A15B"
                     shimmerColor="#ffffff"
+                    disabled={sending}
                     className="w-full text-sm font-semibold text-[#0B1F3A] disabled:opacity-60"
                   >
                     <span className="flex items-center gap-2">
                       <Send className="size-4" aria-hidden="true" />
-                      Enviar mensaje
+                      {sending ? "Enviando…" : "Enviar mensaje"}
                     </span>
                   </ShimmerButton>
+
+                  {sendError && (
+                    <p role="alert" className="text-sm text-destructive">
+                      No pudimos registrar tu mensaje. Inténtalo de nuevo o escríbele directo por WhatsApp.
+                    </p>
+                  )}
 
                   <a
                     href={WHATSAPP_URL}
