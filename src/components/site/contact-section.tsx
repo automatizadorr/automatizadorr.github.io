@@ -1,0 +1,209 @@
+import { useState, type FormEvent } from "react"
+import { CheckCircle2, Clock, Mail, MapPin, Phone, Send } from "lucide-react"
+
+import { BlurFade } from "@/components/ui/blur-fade"
+import { Card, CardContent } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { ShimmerButton } from "@/components/ui/shimmer-button"
+import { Textarea } from "@/components/ui/textarea"
+
+interface Errors {
+  nombre?: string
+  email?: string
+  telefono?: string
+  mensaje?: string
+}
+
+export function ContactSection() {
+  const [errors, setErrors] = useState<Errors>({})
+  const [sent, setSent] = useState(false)
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const data = new FormData(e.currentTarget)
+    const nombre = String(data.get("nombre") ?? "").trim()
+    const email = String(data.get("email") ?? "").trim()
+    const telefono = String(data.get("telefono") ?? "").trim()
+    const mensaje = String(data.get("mensaje") ?? "").trim()
+
+    const next: Errors = {}
+    if (nombre.length < 2) next.nombre = "Cuéntanos tu nombre."
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
+      next.email = "Introduce un email válido."
+    if (telefono && !/^[+\d][\d\s-]{6,16}$/.test(telefono))
+      next.telefono = "El teléfono no parece correcto."
+    if (mensaje.length < 10) next.mensaje = "Describe brevemente qué buscas."
+
+    setErrors(next)
+    if (Object.keys(next).length === 0) setSent(true)
+  }
+
+  return (
+    <section id="contacto" className="scroll-mt-20 bg-secondary/50 py-24 sm:py-28">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+        <BlurFade inView direction="up" className="flex flex-col justify-center">
+          <p className="mb-3 text-sm font-semibold tracking-[0.2em] text-accent uppercase">
+            Hablemos
+          </p>
+          <h2 className="font-display text-4xl font-bold sm:text-5xl">
+            Agenda una visita sin compromiso
+          </h2>
+          <p className="mt-4 max-w-md text-lg text-muted-foreground">
+            Cuéntanos qué hogar imaginas y te proponemos propiedades esta misma
+            semana. Sin presión y sin letra pequeña.
+          </p>
+
+          <ul className="mt-8 space-y-4 text-sm">
+            <li className="flex items-center gap-3">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-primary/5 text-accent">
+                <Phone className="size-4" aria-hidden="true" />
+              </span>
+              <a href="tel:+34910555123" className="font-medium hover:text-accent">
+                +34 910 555 123
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-primary/5 text-accent">
+                <Mail className="size-4" aria-hidden="true" />
+              </span>
+              <a
+                href="mailto:hola@aurea.inmo"
+                className="font-medium hover:text-accent"
+              >
+                hola@aurea.inmo
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-primary/5 text-accent">
+                <MapPin className="size-4" aria-hidden="true" />
+              </span>
+              <span className="font-medium">
+                Calle de Serrano 41, 28001 Madrid
+              </span>
+            </li>
+            <li className="flex items-center gap-3">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-primary/5 text-accent">
+                <Clock className="size-4" aria-hidden="true" />
+              </span>
+              <span className="font-medium">
+                Lun a Vie 9:30–19:00 · Sáb 10:00–14:00
+              </span>
+            </li>
+          </ul>
+        </BlurFade>
+
+        <BlurFade inView direction="up" delay={0.12}>
+          <Card className="border-border/70 shadow-lg">
+            <CardContent className="p-6 sm:p-8">
+              {sent ? (
+                <div
+                  className="flex flex-col items-center gap-4 py-12 text-center"
+                  role="status"
+                >
+                  <CheckCircle2
+                    className="size-14 text-accent"
+                    aria-hidden="true"
+                  />
+                  <h3 className="font-display text-2xl font-semibold">
+                    ¡Mensaje enviado!
+                  </h3>
+                  <p className="max-w-sm text-muted-foreground">
+                    Gracias por escribirnos. Te contactaremos en menos de 24
+                    horas laborables.
+                  </p>
+                  <button
+                    onClick={() => setSent(false)}
+                    className="cursor-pointer text-sm font-semibold text-accent underline-offset-4 hover:underline"
+                  >
+                    Enviar otro mensaje
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  <div className="space-y-2">
+                    <Label htmlFor="nombre">Nombre</Label>
+                    <Input
+                      id="nombre"
+                      name="nombre"
+                      placeholder="Tu nombre"
+                      autoComplete="name"
+                      aria-invalid={!!errors.nombre}
+                    />
+                    {errors.nombre && (
+                      <p className="text-sm text-destructive">{errors.nombre}</p>
+                    )}
+                  </div>
+
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email</Label>
+                      <Input
+                        id="email"
+                        name="email"
+                        type="email"
+                        placeholder="tu@email.com"
+                        autoComplete="email"
+                        aria-invalid={!!errors.email}
+                      />
+                      {errors.email && (
+                        <p className="text-sm text-destructive">{errors.email}</p>
+                      )}
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="telefono">
+                        Teléfono{" "}
+                        <span className="font-normal text-muted-foreground">
+                          (opcional)
+                        </span>
+                      </Label>
+                      <Input
+                        id="telefono"
+                        name="telefono"
+                        type="tel"
+                        placeholder="+34 600 000 000"
+                        autoComplete="tel"
+                        aria-invalid={!!errors.telefono}
+                      />
+                      {errors.telefono && (
+                        <p className="text-sm text-destructive">
+                          {errors.telefono}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="mensaje">Mensaje</Label>
+                    <Textarea
+                      id="mensaje"
+                      name="mensaje"
+                      rows={4}
+                      placeholder="Busco un piso de 3 habitaciones en la zona de Salamanca…"
+                      aria-invalid={!!errors.mensaje}
+                    />
+                    {errors.mensaje && (
+                      <p className="text-sm text-destructive">{errors.mensaje}</p>
+                    )}
+                  </div>
+
+                  <ShimmerButton
+                    type="submit"
+                    background="#C6A15B"
+                    shimmerColor="#ffffff"
+                    className="w-full text-sm font-semibold text-[#0B1F3A] disabled:opacity-60"
+                  >
+                    <span className="flex items-center gap-2">
+                      <Send className="size-4" aria-hidden="true" />
+                      Enviar mensaje
+                    </span>
+                  </ShimmerButton>
+                </form>
+              )}
+            </CardContent>
+          </Card>
+        </BlurFade>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,89 @@
+import { Bath, BedDouble, Maximize } from "lucide-react"
+
+import { BlurFade } from "@/components/ui/blur-fade"
+import { Badge } from "@/components/ui/badge"
+import { Card, CardContent } from "@/components/ui/card"
+import { properties, type Property } from "@/data/properties"
+
+function PropertyCard({ property }: { property: Property }) {
+  return (
+    <Card className="group gap-0 overflow-hidden py-0 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+      <div className="relative aspect-[4/3] overflow-hidden">
+        <img
+          src={property.image}
+          alt={`Foto de ${property.title} en ${property.zone}`}
+          width={1200}
+          height={900}
+          loading="lazy"
+          decoding="async"
+          className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+        {property.tag && (
+          <Badge className="absolute top-3 left-3 bg-accent font-semibold text-accent-foreground shadow-md">
+            {property.tag}
+          </Badge>
+        )}
+        <Badge
+          variant="secondary"
+          className="absolute top-3 right-3 bg-primary/85 font-medium text-primary-foreground backdrop-blur"
+        >
+          {property.operation}
+        </Badge>
+      </div>
+      <CardContent className="flex flex-col gap-2 p-4">
+        <div className="flex items-baseline justify-between gap-2">
+          <h3 className="font-display text-lg leading-snug font-semibold">
+            {property.title}
+          </h3>
+        </div>
+        <p className="text-sm text-muted-foreground">{property.zone}</p>
+        <p className="font-display text-xl font-bold text-primary">
+          {property.price}
+        </p>
+        <div className="mt-1 flex items-center gap-4 border-t border-border/70 pt-3 text-sm text-muted-foreground">
+          <span className="flex items-center gap-1.5">
+            <Maximize className="size-4 text-accent" aria-hidden="true" />
+            {property.m2} m²
+          </span>
+          <span className="flex items-center gap-1.5">
+            <BedDouble className="size-4 text-accent" aria-hidden="true" />
+            {property.bedrooms}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Bath className="size-4 text-accent" aria-hidden="true" />
+            {property.bathrooms}
+          </span>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+export function PropertiesSection() {
+  return (
+    <section id="propiedades" className="scroll-mt-20 py-24 sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <BlurFade inView direction="up" className="mb-12 max-w-2xl">
+          <p className="mb-3 text-sm font-semibold tracking-[0.2em] text-accent uppercase">
+            Selección actual
+          </p>
+          <h2 className="font-display text-4xl font-bold sm:text-5xl">
+            Propiedades destacadas
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Una curaduría breve y exigente. Cada vivienda la conocemos en
+            persona antes de recomendártela.
+          </p>
+        </BlurFade>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {properties.map((p, i) => (
+            <BlurFade key={p.id} inView direction="up" delay={(i % 4) * 0.08}>
+              <PropertyCard property={p} />
+            </BlurFade>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
