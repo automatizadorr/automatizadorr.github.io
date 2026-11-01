@@ -61,7 +61,7 @@ export function Hero() {
                 >
                   Zona
                 </label>
-                <Select defaultValue="salamanca">
+                <Select defaultValue="quinta-normal">
                   <SelectTrigger id="zona" className="w-full bg-background">
                     <SelectValue placeholder="Zona" />
                   </SelectTrigger>
@@ -82,7 +82,7 @@ export function Hero() {
                 >
                   Tipo
                 </label>
-                <Select defaultValue="piso">
+                <Select defaultValue="departamento">
                   <SelectTrigger id="tipo" className="w-full bg-background">
                     <SelectValue placeholder="Tipo" />
                   </SelectTrigger>

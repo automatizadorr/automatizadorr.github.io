@@ -12,17 +12,28 @@ import {
 
 export interface Tip {
   id: number
-  icon: LucideIcon
+  icon: string
   tag: string
   title: string
   description: string
   clue: string
 }
 
-export const tips: Tip[] = [
+export const tipIcons: Record<string, LucideIcon> = {
+  "piggy-bank": PiggyBank,
+  coins: Coins,
+  receipt: ReceiptText,
+  "file-search": FileSearch,
+  building: Building2,
+  key: KeyRound,
+  landmark: Landmark,
+  "map-pin": MapPinned,
+}
+
+export const fallbackTips: Tip[] = [
   {
     id: 1,
-    icon: PiggyBank,
+    icon: "piggy-bank",
     tag: "Primera vivienda",
     title: "Subsidio DS49: tu pie con ayuda del Estado",
     description:
@@ -31,7 +42,7 @@ export const tips: Tip[] = [
   },
   {
     id: 2,
-    icon: Coins,
+    icon: "coins",
     tag: "Financiamiento",
     title: "En Chile todo se transa en UF",
     description:
@@ -40,7 +51,7 @@ export const tips: Tip[] = [
   },
   {
     id: 3,
-    icon: ReceiptText,
+    icon: "receipt",
     tag: "Compra",
     title: "Suma 4–6% de gastos operacionales",
     description:
@@ -49,7 +60,7 @@ export const tips: Tip[] = [
   },
   {
     id: 4,
-    icon: FileSearch,
+    icon: "file-search",
     tag: "Compra",
     title: "Estudio de títulos antes de la promesa",
     description:
@@ -58,7 +69,7 @@ export const tips: Tip[] = [
   },
   {
     id: 5,
-    icon: Building2,
+    icon: "building",
     tag: "Departamentos",
     title: "Ley 21.442 de copropiedad",
     description:
@@ -67,7 +78,7 @@ export const tips: Tip[] = [
   },
   {
     id: 6,
-    icon: KeyRound,
+    icon: "key",
     tag: "Arriendo",
     title: "La Ley 18.101 te protege",
     description:
@@ -76,7 +87,7 @@ export const tips: Tip[] = [
   },
   {
     id: 7,
-    icon: Landmark,
+    icon: "landmark",
     tag: "Venta",
     title: "¿Tu venta paga impuesto?",
     description:
@@ -85,7 +96,7 @@ export const tips: Tip[] = [
   },
   {
     id: 8,
-    icon: MapPinned,
+    icon: "map-pin",
     tag: "Urbanismo",
     title: "El plan regulador vale plata",
     description:
