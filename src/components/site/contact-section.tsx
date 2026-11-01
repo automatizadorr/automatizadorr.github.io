@@ -40,8 +40,8 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contacto" className="scroll-mt-20 bg-secondary/50 py-24 sm:py-28">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+    <section id="contacto" className="scroll-mt-20 px-4 py-24 sm:px-6 sm:py-28 lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-12 rounded-3xl border border-white/40 bg-background/90 px-4 py-14 shadow-2xl backdrop-blur-md sm:px-8 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:px-12">
         <BlurFade inView direction="up" className="flex flex-col justify-center">
           <p className="mb-3 text-sm font-semibold tracking-[0.2em] text-accent uppercase">
             Hablemos

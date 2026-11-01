@@ -7,7 +7,7 @@ export function ZonesMarquee() {
   return (
     <section
       aria-label="Zonas destacadas"
-      className="border-y border-white/10 bg-primary py-5"
+      className="border-y border-white/10 bg-primary/45 py-5 backdrop-blur-sm"
     >
       <Marquee pauseOnHover className="[--duration:32s] [--gap:2.5rem]">
         {zonas.map((z) => (

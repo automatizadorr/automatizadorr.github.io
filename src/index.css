@@ -176,6 +176,7 @@
     }
     html {
         @apply font-sans scroll-smooth;
+        background-color: var(--navy);
     }
     ::selection {
         background: color-mix(in oklch, var(--gold) 35%, transparent);

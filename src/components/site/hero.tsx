@@ -1,8 +1,5 @@
-import { Suspense, lazy, useEffect, useState } from "react"
-import { useReducedMotion } from "motion/react"
 import { ChevronDown, Search } from "lucide-react"
 
-import { Aurora } from "@/components/bits/aurora"
 import { BlurText } from "@/components/bits/blur-text"
 import { SplitText } from "@/components/bits/split-text"
 import { scrollToSection } from "@/components/providers/smooth-scroll"
@@ -17,47 +14,24 @@ import {
 } from "@/components/ui/select"
 import { zonas } from "@/data/properties"
 
-const HeroScene = lazy(() => import("@/components/site/hero-scene"))
-
-function useEnable3D() {
-  const reduce = useReducedMotion()
-  const [enabled, setEnabled] = useState(false)
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)")
-    const update = () => setEnabled(mq.matches)
-    update()
-    mq.addEventListener("change", update)
-    return () => mq.removeEventListener("change", update)
-  }, [])
-
-  return enabled && !reduce
-}
-
 export function Hero() {
-  const enable3D = useEnable3D()
-
   return (
     <section
       id="inicio"
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-primary text-primary-foreground"
+      className="relative flex min-h-[100svh] items-center overflow-hidden text-primary-foreground"
     >
-      <Aurora />
-      {enable3D && (
-        <div className="absolute inset-0" aria-hidden="true">
-          <Suspense fallback={null}>
-            <HeroScene />
-          </Suspense>
-        </div>
-      )}
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-primary/90 via-primary/40 to-primary/10"
+        aria-hidden="true"
+      />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-28 pb-16 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-xs font-semibold tracking-widest text-accent uppercase">
+          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-xs font-semibold tracking-widest text-accent uppercase backdrop-blur-sm">
             Inmobiliaria boutique · Madrid
           </span>
 
-          <h1 className="font-display text-5xl leading-[1.05] font-bold sm:text-6xl lg:text-7xl">
+          <h1 className="font-display text-5xl leading-[1.05] font-bold [text-shadow:0_2px_32px_rgba(11,31,58,0.65)] sm:text-6xl lg:text-7xl">
             <SplitText text="Hogares que" delay={0.1} />
             <br />
             <span className="text-accent">
@@ -65,7 +39,7 @@ export function Hero() {
             </span>
           </h1>
 
-          <div className="mt-6 max-w-xl text-lg text-primary-foreground/80 sm:text-xl">
+          <div className="mt-6 max-w-xl text-lg text-primary-foreground/85 [text-shadow:0_1px_16px_rgba(11,31,58,0.7)] sm:text-xl">
             <BlurText
               text="Compra, venta y alquiler de propiedades excepcionales. Acompañamiento cercano y criterio experto en cada decisión."
               delay={0.9}
