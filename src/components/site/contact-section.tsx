@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { ShimmerButton } from "@/components/ui/shimmer-button"
 import { Textarea } from "@/components/ui/textarea"
+import { WHATSAPP_URL, WhatsAppIcon } from "@/components/site/whatsapp"
 
 interface Errors {
   nombre?: string
@@ -59,8 +60,8 @@ export function ContactSection() {
               <span className="flex size-10 items-center justify-center rounded-lg bg-primary/5 text-accent">
                 <Phone className="size-4" aria-hidden="true" />
               </span>
-              <a href="tel:+34910555123" className="font-medium hover:text-accent">
-                +34 910 555 123
+              <a href="tel:+56956453047" className="font-medium hover:text-accent">
+                +56 9 5645 3047
               </a>
             </li>
             <li className="flex items-center gap-3">
@@ -68,10 +69,10 @@ export function ContactSection() {
                 <Mail className="size-4" aria-hidden="true" />
               </span>
               <a
-                href="mailto:hola@aurea.inmo"
+                href="mailto:contacto@fontevillapropiedades.cl"
                 className="font-medium hover:text-accent"
               >
-                hola@aurea.inmo
+                contacto@fontevillapropiedades.cl
               </a>
             </li>
             <li className="flex items-center gap-3">
@@ -79,7 +80,7 @@ export function ContactSection() {
                 <MapPin className="size-4" aria-hidden="true" />
               </span>
               <span className="font-medium">
-                Calle de Serrano 41, 28001 Madrid
+                Quinta Normal, Santiago de Chile
               </span>
             </li>
             <li className="flex items-center gap-3">
@@ -179,7 +180,7 @@ export function ContactSection() {
                       id="mensaje"
                       name="mensaje"
                       rows={4}
-                      placeholder="Busco un piso de 3 habitaciones en la zona de Salamanca…"
+                      placeholder="Busco un departamento en Quinta Normal…"
                       aria-invalid={!!errors.mensaje}
                     />
                     {errors.mensaje && (
@@ -198,6 +199,16 @@ export function ContactSection() {
                       Enviar mensaje
                     </span>
                   </ShimmerButton>
+
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 rounded-lg border border-[#25D366]/50 py-2.5 text-sm font-semibold text-[#1D9E4F] transition-colors hover:bg-[#25D366]/10"
+                  >
+                    <WhatsAppIcon className="size-4" />
+                    O escríbele directo a Cynthia por WhatsApp
+                  </a>
                 </form>
               )}
             </CardContent>

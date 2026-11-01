@@ -28,7 +28,7 @@ export function Hero() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-28 pb-16 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-xs font-semibold tracking-widest text-accent uppercase backdrop-blur-sm">
-            Inmobiliaria boutique · Madrid
+            Arquitectura · Urbanismo · Propiedades
           </span>
 
           <h1 className="font-display text-5xl leading-[1.05] font-bold [text-shadow:0_2px_32px_rgba(11,31,58,0.65)] sm:text-6xl lg:text-7xl">

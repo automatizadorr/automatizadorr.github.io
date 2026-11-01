@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react"
 import { Menu } from "lucide-react"
 
+import { scrollToSection } from "@/components/providers/smooth-scroll"
+import { WHATSAPP_URL, WhatsAppIcon } from "@/components/site/whatsapp"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -9,7 +11,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { scrollToSection } from "@/components/providers/smooth-scroll"
 
 const links = [
   { label: "Propiedades", id: "propiedades" },
@@ -36,32 +37,27 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-border/60 bg-background/85 shadow-sm backdrop-blur-xl"
-          : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 bg-primary transition-shadow duration-300 ${
+        scrolled ? "border-b border-white/10 shadow-lg" : ""
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <button
           onClick={() => go("inicio")}
           className="flex cursor-pointer items-center gap-2.5"
-          aria-label="Áurea Inmobiliaria, ir al inicio"
+          aria-label="Fontevilla Propiedades, ir al inicio"
         >
-          <span className="flex size-9 items-center justify-center rounded-lg bg-primary">
-            <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
-              <path
-                d="M12 3 L21 10.5 H18 V20 H14 V14 H10 V20 H6 V10.5 H3 Z"
-                fill="var(--gold)"
-              />
-            </svg>
+          <span className="flex size-9 items-center justify-center rounded-lg bg-accent">
+            <span className="font-display text-lg leading-none font-bold text-accent-foreground">
+              F
+            </span>
           </span>
           <span className="text-left leading-none">
-            <span className="block font-display text-xl font-bold text-primary">
-              Áurea
+            <span className="block font-display text-xl font-bold text-white">
+              Fontevilla
             </span>
-            <span className="block text-[0.6rem] font-semibold tracking-[0.28em] text-muted-foreground">
-              INMOBILIARIA
+            <span className="block text-[0.6rem] font-semibold tracking-[0.28em] text-primary-foreground/60">
+              PROPIEDADES
             </span>
           </span>
         </button>
@@ -71,7 +67,7 @@ export function Navbar() {
             <li key={link.id}>
               <button
                 onClick={() => go(link.id)}
-                className="cursor-pointer text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
+                className="cursor-pointer text-sm font-medium text-primary-foreground/80 transition-colors hover:text-white"
               >
                 {link.label}
               </button>
@@ -81,10 +77,19 @@ export function Navbar() {
 
         <div className="flex items-center gap-3">
           <Button
-            onClick={() => go("contacto")}
+            asChild
             className="hidden bg-accent font-semibold text-accent-foreground hover:bg-accent/90 sm:inline-flex"
           >
-            Agenda una visita
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Escríbenos por WhatsApp"
+            >
+              <WhatsAppIcon className="size-4" />
+              <span className="hidden xl:inline">+56 9 5645 3047</span>
+              <span className="xl:hidden">WhatsApp</span>
+            </a>
           </Button>
 
           <Sheet open={open} onOpenChange={setOpen}>
@@ -92,7 +97,7 @@ export function Navbar() {
               <Button
                 variant="outline"
                 size="icon"
-                className="lg:hidden"
+                className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white lg:hidden"
                 aria-label="Abrir menú"
               >
                 <Menu className="size-5" />
@@ -101,7 +106,7 @@ export function Navbar() {
             <SheetContent side="right" className="w-72">
               <SheetHeader>
                 <SheetTitle className="text-left font-display text-lg">
-                  Áurea Inmobiliaria
+                  Fontevilla Propiedades
                 </SheetTitle>
               </SheetHeader>
               <nav className="flex flex-col gap-2 px-4">
@@ -115,10 +120,13 @@ export function Navbar() {
                   </button>
                 ))}
                 <Button
-                  onClick={() => go("contacto")}
+                  asChild
                   className="mt-3 bg-accent font-semibold text-accent-foreground hover:bg-accent/90"
                 >
-                  Agenda una visita
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                    <WhatsAppIcon className="size-4" />
+                    WhatsApp +56 9 5645 3047
+                  </a>
                 </Button>
               </nav>
             </SheetContent>

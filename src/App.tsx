@@ -9,6 +9,7 @@ import { ServicesSection } from "@/components/site/services-section"
 import { StatsSection } from "@/components/site/stats-section"
 import { TestimonialsSection } from "@/components/site/testimonials-section"
 import { TourWindow } from "@/components/site/tour-window"
+import { WhatsAppFab } from "@/components/site/whatsapp-fab"
 import { ZonesMarquee } from "@/components/site/zones-marquee"
 
 export default function App() {
@@ -27,6 +28,7 @@ export default function App() {
         <ContactSection />
       </main>
       <Footer />
+      <WhatsAppFab />
     </SmoothScroll>
   )
 }
