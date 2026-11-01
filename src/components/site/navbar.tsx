@@ -15,6 +15,7 @@ import {
 const links = [
   { label: "Propiedades", id: "propiedades" },
   { label: "Servicios", id: "servicios" },
+  { label: "Tips", id: "tips" },
   { label: "Testimonios", id: "testimonios" },
   { label: "Contacto", id: "contacto" },
 ]

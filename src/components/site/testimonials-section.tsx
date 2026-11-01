@@ -35,7 +35,7 @@ export function TestimonialsSection() {
                   key={t.id}
                   className="basis-full pl-4 md:basis-1/2 lg:basis-1/3"
                 >
-                  <figure className="flex h-full flex-col gap-4 rounded-xl border border-border/70 bg-card p-6 shadow-sm">
+                  <figure className="flex h-full flex-col gap-4 rounded-xl border border-border/70 bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-xl">
                     <Quote
                       className="size-6 text-accent"
                       aria-hidden="true"

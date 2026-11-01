@@ -7,7 +7,7 @@ import { properties, type Property } from "@/data/properties"
 
 function PropertyCard({ property }: { property: Property }) {
   return (
-    <Card className="group gap-0 overflow-hidden py-0 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+    <Card className="group gap-0 overflow-hidden py-0 transition-all duration-300 hover:-translate-y-2 hover:border-accent/50 hover:shadow-2xl hover:shadow-accent/10">
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
           src={property.image}
@@ -17,6 +17,10 @@ function PropertyCard({ property }: { property: Property }) {
           loading="lazy"
           decoding="async"
           className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+          aria-hidden="true"
         />
         {property.tag && (
           <Badge className="absolute top-3 left-3 bg-accent font-semibold text-accent-foreground shadow-md">
@@ -37,7 +41,7 @@ function PropertyCard({ property }: { property: Property }) {
           </h3>
         </div>
         <p className="text-sm text-muted-foreground">{property.zone}</p>
-        <p className="font-display text-xl font-bold text-primary">
+        <p className="font-display text-xl font-bold text-primary transition-colors duration-300 group-hover:text-accent">
           {property.price}
         </p>
         <div className="mt-1 flex items-center gap-4 border-t border-border/70 pt-3 text-sm text-muted-foreground">

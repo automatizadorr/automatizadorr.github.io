@@ -81,7 +81,7 @@ export function ServicesSection() {
               delay={i * 0.06}
               className={s.span}
             >
-              <SpotlightCard className="h-full">
+              <SpotlightCard className="h-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
                 <div className="flex h-full flex-col gap-3 p-6">
                   <span className="flex size-11 items-center justify-center rounded-lg bg-primary/5 text-accent">
                     <s.icon className="size-5" aria-hidden="true" />

@@ -87,8 +87,8 @@ export function Hero() {
                     <SelectValue placeholder="Tipo" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="piso">Piso</SelectItem>
-                    <SelectItem value="chalet">Chalet</SelectItem>
+                    <SelectItem value="departamento">Departamento</SelectItem>
+                    <SelectItem value="casa">Casa</SelectItem>
                     <SelectItem value="atico">Ático</SelectItem>
                     <SelectItem value="duplex">Dúplex</SelectItem>
                   </SelectContent>
@@ -102,15 +102,15 @@ export function Hero() {
                 >
                   Precio máx.
                 </label>
-                <Select defaultValue="800k">
+                <Select defaultValue="12000uf">
                   <SelectTrigger id="precio" className="w-full bg-background">
                     <SelectValue placeholder="Precio" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="400k">400.000 €</SelectItem>
-                    <SelectItem value="600k">600.000 €</SelectItem>
-                    <SelectItem value="800k">800.000 €</SelectItem>
-                    <SelectItem value="1m">1.000.000 €+</SelectItem>
+                    <SelectItem value="6000uf">6.000 UF</SelectItem>
+                    <SelectItem value="9000uf">9.000 UF</SelectItem>
+                    <SelectItem value="12000uf">12.000 UF</SelectItem>
+                    <SelectItem value="18000uf">18.000 UF+</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

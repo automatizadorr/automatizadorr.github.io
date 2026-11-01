@@ -8,6 +8,7 @@ import { PropertiesSection } from "@/components/site/properties-section"
 import { ServicesSection } from "@/components/site/services-section"
 import { StatsSection } from "@/components/site/stats-section"
 import { TestimonialsSection } from "@/components/site/testimonials-section"
+import { TipsSection } from "@/components/site/tips-section"
 import { TourWindow } from "@/components/site/tour-window"
 import { WhatsAppFab } from "@/components/site/whatsapp-fab"
 import { ZonesMarquee } from "@/components/site/zones-marquee"
@@ -23,6 +24,7 @@ export default function App() {
         <PropertiesSection />
         <TourWindow />
         <ServicesSection />
+        <TipsSection />
         <StatsSection />
         <TestimonialsSection />
         <ContactSection />
