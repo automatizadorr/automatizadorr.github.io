@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 gsap.registerPlugin(ScrollTrigger)
 
-const TOTAL_FRAMES = 120
+const TOTAL_FRAMES = 200
 const CONCURRENCY = 4
 const FRAME_SRC = (i: number) =>
   `/frames/frame_${String(i).padStart(4, "0")}.jpg`
