@@ -1,7 +1,6 @@
 {
   "outputDirectory": "dist",
   "framework": "vite",
-  "clean": false,
   "rewrites": [
     {
       "source": "/assets/(.*)",
