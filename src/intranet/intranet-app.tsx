@@ -8,6 +8,7 @@ import LoginPage from "@/intranet/login"
 import DashboardPage from "@/intranet/dashboard"
 import LeadsPage from "@/intranet/leads-page"
 import PropertiesPage from "@/intranet/properties-page"
+import { ContentPage } from "@/intranet/content-page"
 
 function Protected({ children }: { children: React.ReactNode }) {
   const { session, loading } = useAuth()
@@ -37,6 +38,7 @@ export default function IntranetApp() {
           <Route index element={<DashboardPage />} />
           <Route path="propiedades" element={<PropertiesPage />} />
           <Route path="leads" element={<LeadsPage />} />
+          <Route path="contenido" element={<ContentPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/intranet" replace />} />
       </Routes>

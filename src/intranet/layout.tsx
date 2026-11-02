@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom"
-import { Building2, LayoutDashboard, LogOut, Users } from "lucide-react"
+import { Building2, LayoutDashboard, LogOut, Users, Settings } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { useAuth } from "@/intranet/auth"
@@ -8,6 +8,7 @@ const links = [
   { to: "/intranet", label: "Dashboard", icon: LayoutDashboard, end: true },
   { to: "/intranet/propiedades", label: "Propiedades", icon: Building2, end: false },
   { to: "/intranet/leads", label: "Leads", icon: Users, end: false },
+  { to: "/intranet/contenido", label: "Contenido web", icon: Settings, end: false },
 ]
 
 export function IntranetLayout() {
