@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react"
+﻿import { useState, type FormEvent } from "react"
 import { Navigate, useNavigate } from "react-router-dom"
 import { KeyRound, Loader2, Lock, Mail } from "lucide-react"
 
@@ -35,7 +35,7 @@ export default function LoginPage() {
           <span className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-accent font-display text-2xl font-bold text-accent-foreground shadow-md">
             F
           </span>
-          <h1 className="font-display text-2xl font-bold">Fontevilla Propiedades</h1>
+          <h1 className="font-display text-2xl font-bold">Fontecilla Propiedades</h1>
           <p className="mt-1 text-sm text-muted-foreground">Intranet · acceso solo para el equipo</p>
         </div>
 

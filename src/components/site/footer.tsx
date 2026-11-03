@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from "lucide-react"
+﻿import { Mail, MapPin, Phone } from "lucide-react"
 import { Link } from "react-router-dom"
 
 const explore = [
@@ -31,7 +31,7 @@ export function Footer() {
               </span>
               <span className="leading-none">
                 <span className="block font-display text-xl font-bold">
-                  Fontevilla
+                  Fontecilla
                 </span>
                 <span className="block text-[0.6rem] font-semibold tracking-[0.28em] text-primary-foreground/60">
                   PROPIEDADES
@@ -43,7 +43,7 @@ export function Footer() {
               Planif. Urbana — criterio técnico en cada decisión.
             </p>
             <p className="mt-3 text-xs font-medium tracking-wide text-primary-foreground/50">
-              www.fontevillapropiedades.cl
+              www.Fontecillapropiedades.cl
             </p>
           </div>
 
@@ -89,7 +89,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2.5 text-primary-foreground/70">
                 <Mail className="size-4 shrink-0 text-accent" aria-hidden="true" />
-                contacto@fontevillapropiedades.cl
+                contacto@Fontecillapropiedades.cl
               </li>
               <li className="flex items-start gap-2.5 text-primary-foreground/70">
                 <MapPin
@@ -103,7 +103,7 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-primary-foreground/50 sm:flex-row">
-          <p>© {new Date().getFullYear()} Fontevilla Propiedades · Arq. Cynthia Fontecilla. Todos los derechos reservados.</p>
+          <p>© {new Date().getFullYear()} Fontecilla Propiedades · Arq. Cynthia Fontecilla. Todos los derechos reservados.</p>
           <p className="flex gap-5">
             <span className="cursor-pointer transition-colors hover:text-accent">
               Aviso legal

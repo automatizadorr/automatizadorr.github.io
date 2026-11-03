@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+﻿import { useEffect, useState } from "react"
 import { Menu } from "lucide-react"
 import { Link, useLocation } from "react-router-dom"
 
@@ -40,7 +40,7 @@ export function Navbar() {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2.5" aria-label="Fontevilla Propiedades, ir al inicio">
+        <Link to="/" className="flex items-center gap-2.5" aria-label="Fontecilla Propiedades, ir al inicio">
           <span className="flex size-9 items-center justify-center rounded-lg bg-accent">
             <span className="font-display text-lg leading-none font-bold text-accent-foreground">
               F
@@ -48,7 +48,7 @@ export function Navbar() {
           </span>
           <span className="text-left leading-none">
             <span className="block font-display text-xl font-bold text-white">
-              Fontevilla
+              Fontecilla
             </span>
             <span className="block text-[0.6rem] font-semibold tracking-[0.28em] text-primary-foreground/60">
               PROPIEDADES
@@ -104,7 +104,7 @@ export function Navbar() {
             <SheetContent side="right" className="w-72">
               <SheetHeader>
                 <SheetTitle className="text-left font-display text-lg">
-                  Fontevilla Propiedades
+                  Fontecilla Propiedades
                 </SheetTitle>
               </SheetHeader>
               <nav className="flex flex-col gap-2 px-4">

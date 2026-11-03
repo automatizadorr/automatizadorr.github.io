@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useNavigate } from "react-router-dom"
+﻿import { NavLink, Outlet, useNavigate } from "react-router-dom"
 import { Building2, LayoutDashboard, LogOut, Users, Settings } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -24,7 +24,7 @@ export function IntranetLayout() {
             F
           </span>
           <div className="leading-tight">
-            <p className="font-display text-sm font-bold tracking-wide">Fontevilla</p>
+            <p className="font-display text-sm font-bold tracking-wide">Fontecilla</p>
             <p className="text-[0.7rem] uppercase opacity-70">Intranet</p>
           </div>
         </div>

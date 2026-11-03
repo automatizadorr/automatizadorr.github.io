@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+﻿import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { Building2, TrendingUp, Users } from "lucide-react"
 
@@ -28,7 +28,7 @@ export default function DashboardPage() {
     <div className="space-y-8">
       <div>
         <h1 className="font-display text-3xl font-bold">Dashboard</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Resumen del estado de Fontevilla Propiedades.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Resumen del estado de Fontecilla Propiedades.</p>
       </div>
 
       {error && (
