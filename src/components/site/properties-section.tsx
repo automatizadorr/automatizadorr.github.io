@@ -93,22 +93,22 @@ export function PropertiesSection() {
   }, [])
 
   return (
-    <section id="propiedades" className="scroll-mt-20 px-4 py-24 sm:px-6 sm:py-28 lg:px-8">
-      <div className="mx-auto max-w-7xl rounded-3xl border border-white/40 bg-background/75 px-4 py-14 shadow-2xl backdrop-blur-md sm:px-8 sm:py-16 lg:px-12">
-        <BlurFade inView direction="up" className="mb-12 max-w-2xl">
+    <section id="propiedades" className="scroll-mt-20 px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-7xl rounded-3xl border border-border/60 bg-card px-4 py-10 shadow-xl sm:px-8 sm:py-14 lg:px-12">
+        <BlurFade inView direction="up" className="mb-8 max-w-2xl sm:mb-12">
           <p className="mb-3 text-sm font-semibold tracking-[0.2em] text-accent uppercase">
             Selección actual
           </p>
-          <h2 className="font-display text-4xl font-bold sm:text-5xl">
+          <h2 className="font-display text-3xl font-bold sm:text-4xl lg:text-5xl">
             Propiedades destacadas
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
+          <p className="mt-4 text-base text-muted-foreground sm:text-lg">
             Una curaduría breve y exigente. Cada vivienda la conocemos en
             persona antes de recomendártela.
           </p>
         </BlurFade>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
           {list.map((p, i) => (
             <BlurFade key={p.id} inView direction="up" delay={(i % 4) * 0.08}>
               <PropertyCard property={p} />

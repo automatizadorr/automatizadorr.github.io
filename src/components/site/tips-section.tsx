@@ -23,22 +23,22 @@ export function TipsSection() {
   }, [])
 
   return (
-    <section id="tips" className="scroll-mt-20 px-4 py-24 sm:px-6 sm:py-28 lg:px-8">
-      <div className="mx-auto max-w-7xl rounded-3xl border border-white/40 bg-background/75 px-4 py-14 shadow-2xl backdrop-blur-md sm:px-8 sm:py-16 lg:px-12">
-        <BlurFade inView direction="up" className="mb-12 max-w-2xl">
+    <section id="tips" className="scroll-mt-20 px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-7xl rounded-3xl border border-border/60 bg-card px-4 py-10 shadow-xl sm:px-8 sm:py-14 lg:px-12">
+        <BlurFade inView direction="up" className="mb-8 max-w-2xl sm:mb-12">
           <p className="mb-3 text-sm font-semibold tracking-[0.2em] text-accent uppercase">
             Tips inmobiliarios · Chile
           </p>
-          <h2 className="font-display text-4xl font-bold sm:text-5xl">
+          <h2 className="font-display text-3xl font-bold sm:text-4xl lg:text-5xl">
             Lo que conviene saber antes de firmar
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
+          <p className="mt-4 text-base text-muted-foreground sm:text-lg">
             Una guía rápida del mercado chileno, escrita con criterio de
             arquitecta y planificadora urbana. Sin letra pequeña.
           </p>
         </BlurFade>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {list.map((tip, i) => {
             const Icon = tipIcons[tip.icon] ?? tipIcons["map-pin"]
             return (

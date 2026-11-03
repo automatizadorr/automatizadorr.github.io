@@ -56,21 +56,21 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contacto" className="scroll-mt-20 px-4 py-24 sm:px-6 sm:py-28 lg:px-8">
-      <div className="mx-auto grid max-w-7xl gap-12 rounded-3xl border border-white/40 bg-background/75 px-4 py-14 shadow-2xl backdrop-blur-md sm:px-8 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:px-12">
+    <section id="contacto" className="scroll-mt-20 px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div className="mx-auto grid max-w-7xl gap-10 rounded-3xl border border-border/60 bg-card px-4 py-10 shadow-xl sm:px-8 sm:py-14 lg:grid-cols-2 lg:gap-16 lg:px-12">
         <BlurFade inView direction="up" className="flex flex-col justify-center">
           <p className="mb-3 text-sm font-semibold tracking-[0.2em] text-accent uppercase">
             Hablemos
           </p>
-          <h2 className="font-display text-4xl font-bold sm:text-5xl">
+          <h2 className="font-display text-3xl font-bold sm:text-4xl lg:text-5xl">
             Agenda una visita sin compromiso
           </h2>
-          <p className="mt-4 max-w-md text-lg text-muted-foreground">
+          <p className="mt-4 max-w-md text-base text-muted-foreground sm:text-lg">
             Cuéntanos qué hogar imaginas y te proponemos propiedades esta misma
             semana. Sin presión y sin letra pequeña.
           </p>
 
-          <ul className="mt-8 space-y-4 text-sm">
+          <ul className="mt-8 space-y-4 text-sm [overflow-wrap:anywhere]">
             <li className="flex items-center gap-3">
               <span className="flex size-10 items-center justify-center rounded-lg bg-primary/5 text-accent">
                 <Phone className="size-4" aria-hidden="true" />

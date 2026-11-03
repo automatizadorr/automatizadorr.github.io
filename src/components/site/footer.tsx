@@ -3,9 +3,9 @@ import { Link } from "react-router-dom"
 
 const explore = [
   { label: "Propiedades", to: "/propiedades" },
-  { label: "Tips", to: "/propiedades#tips" },
-  { label: "Testimonios", to: "/propiedades#testimonios" },
-  { label: "Contacto", to: "/#contacto" },
+  { label: "Tips", to: "/tips" },
+  { label: "Testimonios", to: "/testimonios" },
+  { label: "Contacto", to: "/contacto" },
 ]
 
 const services = [
@@ -19,8 +19,8 @@ const services = [
 
 export function Footer() {
   return (
-    <footer className="relative z-10 bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <footer className="relative z-10 bg-gradient-to-b from-primary/90 via-primary/55 to-transparent text-primary-foreground backdrop-blur-[2px]">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 [text-shadow:0_1px_8px_rgba(11,31,58,0.55)]">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2.5">

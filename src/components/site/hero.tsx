@@ -35,7 +35,7 @@ export function Hero() {
             Arquitectura · Urbanismo · Propiedades
           </span>
 
-          <h1 className="font-display text-5xl leading-[1.05] font-bold [text-shadow:0_2px_32px_rgba(11,31,58,0.65)] sm:text-6xl lg:text-7xl">
+          <h1 className="font-display text-4xl leading-[1.05] font-bold [text-shadow:0_2px_32px_rgba(11,31,58,0.65)] sm:text-5xl lg:text-7xl">
             <SplitText text="Hogares que" delay={0.1} />
             <br />
             <span className="text-accent">
@@ -43,16 +43,16 @@ export function Hero() {
             </span>
           </h1>
 
-          <div className="mt-6 max-w-xl text-lg text-primary-foreground/85 [text-shadow:0_1px_16px_rgba(11,31,58,0.7)] sm:text-xl">
+          <div className="mt-6 max-w-xl text-base text-primary-foreground/85 [text-shadow:0_1px_16px_rgba(11,31,58,0.7)] sm:text-lg lg:text-xl">
             <BlurText
               text="Compra, venta y alquiler de propiedades excepcionales. Acompañamiento cercano y criterio experto en cada decisión."
               delay={0.9}
             />
           </div>
 
-          <Card className="mt-10 border-white/10 bg-card/95 p-4 shadow-2xl backdrop-blur sm:p-5">
+          <Card className="mt-8 border-white/10 bg-card/95 p-4 shadow-2xl backdrop-blur sm:mt-10 sm:p-5">
             <form
-              className="flex flex-col gap-3 lg:flex-row lg:items-end"
+              className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end"
               onSubmit={(e) => {
                 e.preventDefault()
                 goToProperties()
@@ -121,7 +121,7 @@ export function Hero() {
 
               <Button
                 type="submit"
-                className="h-10 bg-accent px-6 font-semibold text-accent-foreground hover:bg-accent/90 lg:mb-px"
+                className="h-10 w-full bg-accent px-6 font-semibold text-accent-foreground hover:bg-accent/90 lg:w-auto"
               >
                 <Search className="size-4" aria-hidden="true" />
                 Buscar

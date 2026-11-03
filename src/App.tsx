@@ -2,7 +2,6 @@ import { useEffect } from "react"
 import { useLocation } from "react-router-dom"
 
 import { SmoothScroll } from "@/components/providers/smooth-scroll"
-import { ContactSection } from "@/components/site/contact-section"
 import { Footer } from "@/components/site/footer"
 import { GlobalScrub } from "@/components/site/global-scrub"
 import { Hero } from "@/components/site/hero"
@@ -31,7 +30,6 @@ export default function App() {
         <Hero />
         <ZonesMarquee />
         <InfographicSection />
-        <ContactSection />
       </main>
       <Footer />
       <WhatsAppFab />

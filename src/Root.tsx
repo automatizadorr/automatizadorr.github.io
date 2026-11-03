@@ -2,7 +2,11 @@ import { lazy, Suspense } from "react"
 import { BrowserRouter, Route, Routes } from "react-router-dom"
 
 import App from "./App"
-import { SitePage } from "@/components/site/site-page"
+import { SectionPage } from "@/components/site/section-page"
+import { PropertiesSection } from "@/components/site/properties-section"
+import { TipsSection } from "@/components/site/tips-section"
+import { TestimonialsSection } from "@/components/site/testimonials-section"
+import { ContactSection } from "@/components/site/contact-section"
 
 const IntranetApp = lazy(() => import("./intranet/intranet-app"))
 
@@ -11,7 +15,12 @@ export default function Root() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<App />} />
-        <Route path="/propiedades" element={<SitePage />} />
+        <Route element={<SectionPage />}>
+          <Route path="/propiedades" element={<PropertiesSection />} />
+          <Route path="/tips" element={<TipsSection />} />
+          <Route path="/testimonios" element={<TestimonialsSection />} />
+          <Route path="/contacto" element={<ContactSection />} />
+        </Route>
         <Route
           path="/intranet/*"
           element={

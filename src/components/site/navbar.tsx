@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react"
 import { Menu } from "lucide-react"
-import { useLocation, useNavigate } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
 
-import { scrollToSection } from "@/components/providers/smooth-scroll"
 import { WHATSAPP_URL, WhatsAppIcon } from "@/components/site/whatsapp"
 import { Button } from "@/components/ui/button"
 import {
@@ -13,23 +12,16 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 
-interface NavLink {
-  label: string
-  to: string
-  hash?: string
-}
-
-const links: NavLink[] = [
+const links = [
   { label: "Propiedades", to: "/propiedades" },
-  { label: "Tips", to: "/propiedades", hash: "tips" },
-  { label: "Testimonios", to: "/propiedades", hash: "testimonios" },
-  { label: "Contacto", to: "/", hash: "contacto" },
+  { label: "Tips", to: "/tips" },
+  { label: "Testimonios", to: "/testimonios" },
+  { label: "Contacto", to: "/contacto" },
 ]
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const navigate = useNavigate()
   const location = useLocation()
 
   useEffect(() => {
@@ -39,32 +31,7 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  const go = (link: NavLink) => {
-    setOpen(false)
-    const hash = link.hash ? `#${link.hash}` : ""
-    if (location.pathname === link.to) {
-      if (hash) {
-        const el = document.getElementById(link.hash!)
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" })
-          return
-        }
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" })
-      return
-    }
-    navigate(`${link.to}${hash}`)
-    if (!hash) window.scrollTo({ top: 0 })
-  }
-
-  const goHome = () => {
-    setOpen(false)
-    if (location.pathname === "/") {
-      scrollToSection("inicio")
-    } else {
-      navigate("/")
-    }
-  }
+  const isHome = location.pathname === "/"
 
   return (
     <header
@@ -73,11 +40,7 @@ export function Navbar() {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <button
-          onClick={goHome}
-          className="flex cursor-pointer items-center gap-2.5"
-          aria-label="Fontevilla Propiedades, ir al inicio"
-        >
+        <Link to="/" className="flex items-center gap-2.5" aria-label="Fontevilla Propiedades, ir al inicio">
           <span className="flex size-9 items-center justify-center rounded-lg bg-accent">
             <span className="font-display text-lg leading-none font-bold text-accent-foreground">
               F
@@ -91,17 +54,21 @@ export function Navbar() {
               PROPIEDADES
             </span>
           </span>
-        </button>
+        </Link>
 
         <ul className="hidden items-center gap-8 lg:flex">
           {links.map((link) => (
-            <li key={link.label}>
-              <button
-                onClick={() => go(link)}
-                className="cursor-pointer text-sm font-medium text-primary-foreground/80 transition-colors hover:text-white"
+            <li key={link.to}>
+              <Link
+                to={link.to}
+                className={`text-sm font-medium transition-colors hover:text-white ${
+                  location.pathname === link.to
+                    ? "text-white"
+                    : "text-primary-foreground/80"
+                }`}
               >
                 {link.label}
-              </button>
+              </Link>
             </li>
           ))}
         </ul>
@@ -141,14 +108,24 @@ export function Navbar() {
                 </SheetTitle>
               </SheetHeader>
               <nav className="flex flex-col gap-2 px-4">
+                {!isHome && (
+                  <Link
+                    to="/"
+                    onClick={() => setOpen(false)}
+                    className="rounded-md px-3 py-2.5 text-left text-base font-medium transition-colors hover:bg-muted"
+                  >
+                    Inicio
+                  </Link>
+                )}
                 {links.map((link) => (
-                  <button
-                    key={link.label}
-                    onClick={() => go(link)}
-                    className="cursor-pointer rounded-md px-3 py-2.5 text-left text-base font-medium transition-colors hover:bg-muted"
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    onClick={() => setOpen(false)}
+                    className="rounded-md px-3 py-2.5 text-left text-base font-medium transition-colors hover:bg-muted"
                   >
                     {link.label}
-                  </button>
+                  </Link>
                 ))}
                 <Button
                   asChild
