@@ -1,8 +1,8 @@
 import { ChevronDown, Search } from "lucide-react"
+import { useNavigate } from "react-router-dom"
 
 import { BlurText } from "@/components/bits/blur-text"
 import { SplitText } from "@/components/bits/split-text"
-import { scrollToSection } from "@/components/providers/smooth-scroll"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import {
@@ -15,6 +15,10 @@ import {
 import { zonas } from "@/data/properties"
 
 export function Hero() {
+  const navigate = useNavigate()
+
+  const goToProperties = () => navigate("/propiedades")
+
   return (
     <section
       id="inicio"
@@ -51,7 +55,7 @@ export function Hero() {
               className="flex flex-col gap-3 lg:flex-row lg:items-end"
               onSubmit={(e) => {
                 e.preventDefault()
-                scrollToSection("propiedades")
+                goToProperties()
               }}
             >
               <div className="flex-1">
@@ -128,8 +132,8 @@ export function Hero() {
       </div>
 
       <button
-        onClick={() => scrollToSection("propiedades")}
-        aria-label="Bajar a propiedades"
+        onClick={goToProperties}
+        aria-label="Ver propiedades"
         className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 cursor-pointer rounded-full p-2 text-primary-foreground/70 transition-colors hover:text-accent"
       >
         <ChevronDown className="size-6 animate-float-slow" aria-hidden="true" />

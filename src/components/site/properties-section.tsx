@@ -9,7 +9,7 @@ import { fetchPublicProperties } from "@/lib/db"
 
 function PropertyCard({ property }: { property: Property }) {
   return (
-    <Card className="group gap-0 overflow-hidden py-0 transition-all duration-300 hover:-translate-y-2 hover:border-accent/50 hover:shadow-2xl hover:shadow-accent/10">
+    <Card className="group gap-0 overflow-hidden border-border/60 py-0 transition-all duration-500 hover:-translate-y-2 hover:border-accent/50 hover:shadow-2xl hover:shadow-accent/15">
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
           src={property.image}
@@ -94,7 +94,7 @@ export function PropertiesSection() {
 
   return (
     <section id="propiedades" className="scroll-mt-20 px-4 py-24 sm:px-6 sm:py-28 lg:px-8">
-      <div className="mx-auto max-w-7xl rounded-3xl border border-white/40 bg-background/90 px-4 py-14 shadow-2xl backdrop-blur-md sm:px-8 sm:py-16 lg:px-12">
+      <div className="mx-auto max-w-7xl rounded-3xl border border-white/40 bg-background/75 px-4 py-14 shadow-2xl backdrop-blur-md sm:px-8 sm:py-16 lg:px-12">
         <BlurFade inView direction="up" className="mb-12 max-w-2xl">
           <p className="mb-3 text-sm font-semibold tracking-[0.2em] text-accent uppercase">
             Selección actual

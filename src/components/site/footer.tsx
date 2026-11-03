@@ -1,13 +1,11 @@
 import { Mail, MapPin, Phone } from "lucide-react"
-
-import { scrollToSection } from "@/components/providers/smooth-scroll"
+import { Link } from "react-router-dom"
 
 const explore = [
-  { label: "Propiedades", id: "propiedades" },
-  { label: "Servicios", id: "servicios" },
-  { label: "Tips", id: "tips" },
-  { label: "Testimonios", id: "testimonios" },
-  { label: "Contacto", id: "contacto" },
+  { label: "Propiedades", to: "/propiedades" },
+  { label: "Tips", to: "/propiedades#tips" },
+  { label: "Testimonios", to: "/propiedades#testimonios" },
+  { label: "Contacto", to: "/#contacto" },
 ]
 
 const services = [
@@ -55,13 +53,13 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm">
               {explore.map((l) => (
-                <li key={l.id}>
-                  <button
-                    onClick={() => scrollToSection(l.id)}
-                    className="cursor-pointer text-primary-foreground/70 transition-colors hover:text-accent"
+                <li key={l.label}>
+                  <Link
+                    to={l.to}
+                    className="text-primary-foreground/70 transition-colors hover:text-accent"
                   >
                     {l.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Menu } from "lucide-react"
+import { useLocation, useNavigate } from "react-router-dom"
 
 import { scrollToSection } from "@/components/providers/smooth-scroll"
 import { WHATSAPP_URL, WhatsAppIcon } from "@/components/site/whatsapp"
@@ -12,17 +13,24 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 
-const links = [
-  { label: "Propiedades", id: "propiedades" },
-  { label: "Servicios", id: "servicios" },
-  { label: "Tips", id: "tips" },
-  { label: "Testimonios", id: "testimonios" },
-  { label: "Contacto", id: "contacto" },
+interface NavLink {
+  label: string
+  to: string
+  hash?: string
+}
+
+const links: NavLink[] = [
+  { label: "Propiedades", to: "/propiedades" },
+  { label: "Tips", to: "/propiedades", hash: "tips" },
+  { label: "Testimonios", to: "/propiedades", hash: "testimonios" },
+  { label: "Contacto", to: "/", hash: "contacto" },
 ]
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const navigate = useNavigate()
+  const location = useLocation()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -31,9 +39,31 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  const go = (id: string) => {
+  const go = (link: NavLink) => {
     setOpen(false)
-    scrollToSection(id)
+    const hash = link.hash ? `#${link.hash}` : ""
+    if (location.pathname === link.to) {
+      if (hash) {
+        const el = document.getElementById(link.hash!)
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" })
+          return
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" })
+      return
+    }
+    navigate(`${link.to}${hash}`)
+    if (!hash) window.scrollTo({ top: 0 })
+  }
+
+  const goHome = () => {
+    setOpen(false)
+    if (location.pathname === "/") {
+      scrollToSection("inicio")
+    } else {
+      navigate("/")
+    }
   }
 
   return (
@@ -44,7 +74,7 @@ export function Navbar() {
     >
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <button
-          onClick={() => go("inicio")}
+          onClick={goHome}
           className="flex cursor-pointer items-center gap-2.5"
           aria-label="Fontevilla Propiedades, ir al inicio"
         >
@@ -65,9 +95,9 @@ export function Navbar() {
 
         <ul className="hidden items-center gap-8 lg:flex">
           {links.map((link) => (
-            <li key={link.id}>
+            <li key={link.label}>
               <button
-                onClick={() => go(link.id)}
+                onClick={() => go(link)}
                 className="cursor-pointer text-sm font-medium text-primary-foreground/80 transition-colors hover:text-white"
               >
                 {link.label}
@@ -113,8 +143,8 @@ export function Navbar() {
               <nav className="flex flex-col gap-2 px-4">
                 {links.map((link) => (
                   <button
-                    key={link.id}
-                    onClick={() => go(link.id)}
+                    key={link.label}
+                    onClick={() => go(link)}
                     className="cursor-pointer rounded-md px-3 py-2.5 text-left text-base font-medium transition-colors hover:bg-muted"
                   >
                     {link.label}

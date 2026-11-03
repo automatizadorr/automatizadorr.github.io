@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -9,32 +9,15 @@
       content="Fontevilla Propiedades. Arquitectura, urbanismo y bienes raíces en Santiago de Chile con la Arq. Cynthia Fontecilla. Compra, venta, tasaciones y asesoría."
     />
     <title>Fontevilla Propiedades | Arq. Cynthia Fontecilla</title>
-    <link
-      rel="preload"
-      as="image"
-      href="/frames/frame_0001.jpg"
-      fetchpriority="high"
-    />
+    <link rel="preload" as="image" href="/frames/frame_0001.jpg" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-    <script>
-      try {
-        var savedTheme = localStorage.getItem('theme');
-        var supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (savedTheme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-      } catch (e) {}
+    <script type="module">
+      import "./src/main.tsx";
     </script>
   </body>
 </html>

@@ -24,7 +24,7 @@ export function TipsSection() {
 
   return (
     <section id="tips" className="scroll-mt-20 px-4 py-24 sm:px-6 sm:py-28 lg:px-8">
-      <div className="mx-auto max-w-7xl rounded-3xl border border-white/40 bg-background/90 px-4 py-14 shadow-2xl backdrop-blur-md sm:px-8 sm:py-16 lg:px-12">
+      <div className="mx-auto max-w-7xl rounded-3xl border border-white/40 bg-background/75 px-4 py-14 shadow-2xl backdrop-blur-md sm:px-8 sm:py-16 lg:px-12">
         <BlurFade inView direction="up" className="mb-12 max-w-2xl">
           <p className="mb-3 text-sm font-semibold tracking-[0.2em] text-accent uppercase">
             Tips inmobiliarios · Chile
