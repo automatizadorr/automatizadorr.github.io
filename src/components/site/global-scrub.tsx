@@ -6,8 +6,8 @@ gsap.registerPlugin(ScrollTrigger)
 
 const TOTAL_FRAMES = 200
 const CONCURRENCY = 4
-const FRAME_SRC = (i: number) =>
-  `/frames/frame_${String(i).padStart(4, "0")}.jpg`
+const FRAME_SRC = (i: number, dir: string) =>
+  `/${dir}/frame_${String(i).padStart(4, "0")}.webp`
 
 function drawCover(
   ctx: CanvasRenderingContext2D,
@@ -39,6 +39,7 @@ export function GlobalScrub() {
     const slots: (HTMLImageElement | null)[] = new Array(TOTAL_FRAMES).fill(
       null
     )
+    const frameDir = window.innerWidth >= 768 ? "frames-4k" : "frames"
     let lastProgress = 0
     let destroyed = false
     let raf = 0
@@ -85,7 +86,7 @@ export function GlobalScrub() {
         img.decoding = "async"
         img.onload = () => resolve(img)
         img.onerror = () => resolve(null)
-        img.src = FRAME_SRC(i)
+        img.src = FRAME_SRC(i, frameDir)
       })
 
     const pump = () => {
@@ -161,7 +162,7 @@ export function GlobalScrub() {
     <div className="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
       <div
         className="absolute inset-0 bg-primary bg-cover bg-center"
-        style={{ backgroundImage: "url('/frames/frame_0001.jpg')" }}
+        style={{ backgroundImage: "url('/frames/frame_0001.webp')" }}
       />
       <canvas ref={canvasRef} className="absolute inset-0 size-full" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(11,31,58,0.45)_100%)]" />
