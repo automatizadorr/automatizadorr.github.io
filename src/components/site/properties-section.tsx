@@ -111,26 +111,32 @@ export function PropertiesSection() {
     fetchPublicProperties().then((rows) => {
       if (!alive || rows.length === 0) return
       const normalized = rows.map((r) => {
-        const isUf = r.price.toUpperCase().includes("UF")
+        const isUf = (r.price ?? "").toUpperCase().includes("UF")
         let numVal = 0
         if (isUf) {
-          numVal = parseFloat(r.price.split(" ")[0].replace(/[,.]/g, ""))
+          numVal = parseFloat((r.price?.split(" ")[0] ?? "0").replace(/[,.]/g, ""))
         } else {
-          const clpMatch = r.price.match(/\$?\s*([\d.]+)/)
+          const clpMatch = (r.price ?? "").match(/\$?\s*([\d.]+)/)
           if (clpMatch) numVal = parseFloat(clpMatch[1].replace(/[,.]/g, "")) / 1000000
         }
+        const slug =
+          r.slug ||
+          (r.title ?? "propiedad")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "")
         return {
-          slug: r.slug ?? "",
+          slug,
           id: r.id,
-          title: r.title,
-          zone: r.zone,
-          operation: r.operation,
-          price: r.price,
+          title: r.title ?? "",
+          zone: r.zone ?? "",
+          operation: r.operation ?? "Compra",
+          price: r.price ?? "",
           priceNumber: numVal,
           isUf,
-          m2: r.m2,
-          bedrooms: r.bedrooms,
-          bathrooms: r.bathrooms,
+          m2: r.m2 ?? 0,
+          bedrooms: r.bedrooms ?? 0,
+          bathrooms: r.bathrooms ?? 0,
           image: r.image ?? "",
           tag: r.tag ?? undefined,
         }

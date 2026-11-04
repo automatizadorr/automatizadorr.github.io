@@ -30,8 +30,17 @@ function similarProperties(prop: Property): Property[] {
 export function PropertyDetailPage() {
   const params = useParams()
   const slug = params.id ?? ""
+
   const [property] = useState<Property | undefined>(
-    properties.find((p) => p.slug === slug),
+    properties.find((p) => p.slug === slug) ??
+      properties.find(
+        (p) =>
+          p.slug ===
+          (p.title ?? "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, ""),
+      ),
   )
 
   if (!property) {
