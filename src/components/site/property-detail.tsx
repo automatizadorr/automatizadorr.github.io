@@ -1,12 +1,29 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router-dom"
-import { Bath, BedDouble, ChevronLeft, Maximize, Share2 } from "lucide-react"
+import { Bath, BedDouble, ChevronLeft, Heart, Maximize, Share2 } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import type { Property } from "@/data/properties"
 import { properties } from "@/data/properties"
 import { WHATSAPP_URL } from "@/components/site/whatsapp"
+
+const FAVORITES_KEY = "fontecilla_favorites"
+
+function getFavorites(): string[] {
+  try {
+    return JSON.parse(localStorage.getItem(FAVORITES_KEY) ?? "[]")
+  } catch {
+    return []
+  }
+}
+
+function toggleFavorite(id: string) {
+  const favs = getFavorites()
+  const newFavs = favs.includes(id) ? favs.filter((f) => f !== id) : [...favs, id]
+  localStorage.setItem(FAVORITES_KEY, JSON.stringify(newFavs))
+  window.dispatchEvent(new CustomEvent("favorites-updated"))
+}
 
 function formatPrice(p: Property): string {
   if (p.isUf) {
@@ -37,6 +54,9 @@ function similarProperties(prop: Property): Property[] {
 export function PropertyDetailPage() {
   const params = useParams()
   const slug = params.id ?? ""
+  const [isFav, setIsFav] = useState(() => getFavorites().includes(
+    properties.find((p) => p.slug === slug)?.id ?? "",
+  ))
 
   const [property] = useState<Property | undefined>(
     properties.find((p) => p.slug === slug) ??
@@ -49,6 +69,19 @@ export function PropertyDetailPage() {
             .replace(/^-+|-+$/g, ""),
       ),
   )
+
+  useEffect(() => {
+    const handleUpdate = () => setIsFav(getFavorites().includes(property?.id ?? ""))
+    window.addEventListener("favorites-updated", handleUpdate)
+    return () => window.removeEventListener("favorites-updated", handleUpdate)
+  }, [property])
+
+  const toggleFav = () => {
+    if (property) {
+      toggleFavorite(property.id)
+      setIsFav(!isFav)
+    }
+  }
 
   if (!property) {
     return (
@@ -112,6 +145,14 @@ export function PropertyDetailPage() {
             </Link>
           </Button>
           <div className="flex gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleFav}
+              className={isFav ? "text-accent" : ""}
+            >
+              <Heart className={`size-4 ${isFav ? "fill-current" : ""}`} />
+            </Button>
             <Button variant="ghost" size="sm" onClick={handleShare}>
               <Share2 className="size-4" />
             </Button>
