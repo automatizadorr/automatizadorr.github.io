@@ -1,10 +1,8 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
-import { Bath, BedDouble, Maximize, Heart, Star } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { properties, type Property } from "@/data/properties"
 
@@ -102,10 +100,10 @@ export function ComparePropertiesPage() {
                 <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   Propiedad
                 </th>
-                {selected.map((p, idx) => (
+                {selected.map((p) => (
                   <th key={p.id} className="px-4 py-3 text-center">
                     <Badge
-                      variant={p.featured ? "default" : "secondary"}
+                      variant={p.tag === "Destacada" ? "default" : "secondary"}
                       className="font-semibold"
                     >
                       {p.title}
@@ -157,14 +155,14 @@ export function ComparePropertiesPage() {
               </tr>
               <tr>
                 <td className="px-4 py-3 font-medium text-muted-foreground">Precio/m² relativo</td>
-                {selected.map((p, idx) => {
+                {selected.map((p) => {
                   const base = pricePerM2(selected[0])
                   const diff = ((pricePerM2(p) - base) / base) * 100
                   return (
                     <td key={p.id} className="px-4 py-3 text-center">
-                      <span className={idx === 0 ? "font-semibold text-accent" : ""}>
-                        {diff > 0 ? "+" : ""
-}{diff.toFixed(1)}%
+                      <span className={selected[0].id === p.id ? "font-semibold text-accent" : ""}>
+                        {diff > 0 ? "+" : ""}
+                        {diff.toFixed(1)}%
                       </span>
                     </td>
                   )
