@@ -1,14 +1,12 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
-import { Calculator, ChevronLeft } from "lucide-react"
+import { ChevronLeft } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Slider } from "@/components/ui/slider"
 
 interface CalculationResult {
   monthlyPayment: number
@@ -51,29 +49,46 @@ function formatUF(num: number): string {
 
 export function MortgageCalculatorPage() {
   const [priceUFs, setPriceUFs] = useState<string>("8200")
-  const [priceCLP, setPriceCLP] = useState<string>("820000000")
+  const [priceCLP, setPriceCLP] = useState<string>()
   const [isUF, setIsUF] = useState(true)
   const [years, setYears] = useState(20)
   const [rate, setRate] = useState(7.5)
 
-  const priceNumber = isUF ? parseFloat(priceUFs.replace(/,/g, "")) * 1 : parseFloat(priceCLP.replace(/[,.]/g, ""))
-  const result = calculateMortgage(priceNumber, years, rate)
-  const isUFResult = isUF
+  const priceNumber = isUF
+    ? parseFloat(priceUFs.replace(/,/g, "")) || 0
+    : parseFloat(priceCLP?.replace(/[,.]/g, "") || "0")
 
-  const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const result = calculateMortgage(priceNumber, years, rate)
+
+  const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>, isCurrentUF: boolean) => {
     const val = e.target.value.replace(/[^\d]/g, "")
-    if (isUF) {
+    if (isCurrentUF) {
       setPriceUFs(val)
-      setPriceCLP("")
+      setPriceCLP(undefined)
     } else {
       setPriceCLP(val)
       setPriceUFs("")
     }
   }
 
-  const formatCurrency = (val: number) => {
-    if (isUFResult) return formatUF(val)
-    return formatCLP(val)
+  const toggleCurrency = (toUF: boolean) => {
+    if (toUF) {
+      const clpNum = parseFloat((priceCLP || priceUFs.replace(/,/g, "") || "0"))
+      const ufNum = clpNum / 30000
+      setPriceUFs(ufNum.toFixed(0))
+      setPriceCLP(undefined)
+      setIsUF(true)
+    } else {
+      const ufNum = parseFloat((priceUFs || priceCLP?.replace(/[,.]/g, "") || "0"))
+      const clpNum = ufNum * 30000
+      setPriceCLP(Math.round(clpNum).toString())
+      setPriceUFs("")
+      setIsUF(false)
+    }
+  }
+
+  const formatCurrency = (val: number, isUf: boolean): string => {
+    return isUf ? formatUF(val) : formatCLP(val)
   }
 
   return (
@@ -101,19 +116,19 @@ export function MortgageCalculatorPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="price-method">Moneda</Label>
+                <Label>Moneda</Label>
                 <div className="flex gap-2">
                   <Button
                     type="button"
                     variant={isUF ? "default" : "outline"}
-                    onClick={() => setIsUF(true)}
+                    onClick={() => toggleCurrency(true)}
                   >
                     UF
                   </Button>
                   <Button
                     type="button"
                     variant={isUF ? "outline" : "default"}
-                    onClick={() => setIsUF(false)}
+                    onClick={() => toggleCurrency(false)}
                   >
                     CLP
                   </Button>
@@ -127,8 +142,8 @@ export function MortgageCalculatorPage() {
                 <Input
                   id="price"
                   type="number"
-                  value={isUF ? priceUFs : priceCLP}
-                  onChange={handlePriceChange}
+                  value={isUF ? priceUFs : (priceCLP || "")}
+                  onChange={(e) => handlePriceChange(e, isUF)}
                   placeholder={isUF ? "8200" : "820000000"}
                 />
               </div>
@@ -136,31 +151,31 @@ export function MortgageCalculatorPage() {
               <div className="space-y-2">
                 <Label>Plazo</Label>
                 <div className="flex items-center gap-4">
-                  <span className="w-12 font-bold">{years}</span>
-                  <Slider
+                  <Input
+                    type="number"
                     min={5}
                     max={30}
-                    step={1}
-                    value={[years]}
-                    onValueChange={(v) => setYears(v[0] ?? 20)}
-                    className="flex-1"
+                    value={years}
+                    onChange={(e) => setYears(Number(e.target.value))}
+                    className="w-20"
                   />
-                  <span>años</span>
+                  <span className="text-muted-foreground">años</span>
                 </div>
               </div>
 
               <div className="space-y-2">
                 <Label>Tasa de interés (% anual)</Label>
                 <div className="flex items-center gap-4">
-                  <span className="w-16 font-bold">{rate}%</span>
-                  <Slider
+                  <Input
+                    type="number"
+                    step={0.1}
                     min={3}
                     max={15}
-                    step={0.1}
-                    value={[rate]}
-                    onValueChange={(v) => setRate(v[0] ?? 7.5)}
-                    className="flex-1"
+                    value={rate}
+                    onChange={(e) => setRate(Number(e.target.value))}
+                    className="w-20"
                   />
+                  <span className="text-muted-foreground">%</span>
                 </div>
                 <p className="text-xs text-muted-foreground">
                   Tasa promedio hipoteca bancos chilenos: 6.5-8.5%
@@ -177,20 +192,24 @@ export function MortgageCalculatorPage() {
               <CardContent className="space-y-3">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Precio propiedad:</span>
-                  <span className="font-semibold">{formatCurrency(priceNumber)}</span>
+                  <span className="font-semibold">{formatCurrency(priceNumber, isUF)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Cuota mensual:</span>
-                  <span className="font-bold text-accent text-lg">{formatCurrency(result.monthlyPayment)}</span>
+                  <span className="font-bold text-accent text-lg">
+                    {formatCurrency(result.monthlyPayment, isUF)}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Total a pagar:</span>
-                  <span className="font-semibold">{formatCurrency(result.totalPayment)}</span>
+                  <span className="font-semibold">
+                    {formatCurrency(result.totalPayment, isUF)}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Intereses totales:</span>
                   <Badge variant="destructive">
-                    {formatCurrency(result.totalInterest)}
+                    {formatCurrency(result.totalInterest, isUF)}
                   </Badge>
                 </div>
               </CardContent>
@@ -210,10 +229,8 @@ export function MortgageCalculatorPage() {
                   <span>{(rate / 12).toFixed(3)}%</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Cuota CLP estimada:</span>
-                  <span className="font-semibold">
-                    {formatCLP(result.monthlyPayment)}
-                  </span>
+                  <span className="text-muted-foreground">Cuota {isUF ? "UF" : "CLP"}:</span>
+                  <span className="font-semibold">{formatCurrency(result.monthlyPayment, isUF)}</span>
                 </div>
               </CardContent>
             </Card>
