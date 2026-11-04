@@ -6,6 +6,7 @@ import { SectionPage } from "@/components/site/section-page"
 import { PropertiesSection } from "@/components/site/properties-section"
 import { PropertyDetailPage } from "@/components/site/property-detail"
 import { ComparePropertiesPage } from "@/components/site/compare-properties"
+import { MortgageCalculatorPage } from "@/components/site/mortgage-calculator"
 import { TipsSection } from "@/components/site/tips-section"
 import { TestimonialsSection } from "@/components/site/testimonials-section"
 import { ContactSection } from "@/components/site/contact-section"
@@ -21,6 +22,7 @@ export default function Root() {
           <Route path="/propiedades" element={<PropertiesSection />} />
           <Route path="/propiedades/:id" element={<PropertyDetailPage />} />
           <Route path="/comparar" element={<ComparePropertiesPage />} />
+          <Route path="/calcular" element={<MortgageCalculatorPage />} />
           <Route path="/tips" element={<TipsSection />} />
           <Route path="/testimonios" element={<TestimonialsSection />} />
           <Route path="/contacto" element={<ContactSection />} />
