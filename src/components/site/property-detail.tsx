@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router-dom"
-import { Bath, BedDouble, ChevronLeft, Heart, Maximize, Share2 } from "lucide-react"
+import { Bath, BedDouble, ChevronLeft, Heart, Maximize, Share2, GalleryView } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import type { Property } from "@/data/properties"
 import { properties } from "@/data/properties"
 import { WHATSAPP_URL } from "@/components/site/whatsapp"
+import { GalleryModal } from "@/components/site/gallery-modal"
 
 const FAVORITES_KEY = "fontecilla_favorites"
 
@@ -116,6 +117,7 @@ export function PropertyDetailPage() {
   }
 
   const similar = similarProperties(property)
+  const [galleryOpen, setGalleryOpen] = useState(false)
 
   return (
     <section className="scroll-mt-20">
@@ -132,9 +134,20 @@ export function PropertyDetailPage() {
             className="size-full object-cover"
             loading="eager"
           />
+          {property.tourEnabled && (
+            <button
+              onClick={() => setGalleryOpen(true)}
+              className="absolute right-4 bottom-4 z-20 flex items-center gap-2 rounded-full bg-black/60 px-3 py-2 text-white hover:bg-black/80"
+            >
+              <GalleryView className="size-4" />
+              Tour
+            </button>
+          )}
           <div className="absolute inset-0 bg-black/40" />
         </div>
       </div>
+
+      <GalleryModal property={property} open={galleryOpen} onOpenChange={setGalleryOpen} />
 
       <div className="mx-auto mt-6 max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center justify-between">

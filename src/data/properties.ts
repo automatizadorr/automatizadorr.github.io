@@ -13,7 +13,40 @@ export interface Property {
   bedrooms: number
   bathrooms: number
   image: string
+  gallery: string[]
+  tourEnabled: boolean
   tag?: string
+}
+
+function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .replace(/-+/g, "-")
+}
+
+function parsePrice(p: string): { number: number; isUf: boolean } {
+  const ufMatch = p.match(/^([\d.,]+)\s*UF$/i)
+  const clpMatch = p.match(/^\$\s*([\d.,]+)(?:,\s*\d{3})?(?:\.\d+)?$/i)
+  if (ufMatch) {
+    const num = ufMatch[1].replace(/[,.]/g, "")
+    return { number: parseFloat(num), isUf: true }
+  }
+  if (clpMatch) {
+    const num = clpMatch[1].replace(/[,.]/g, "")
+    return { number: parseFloat(num) / 1000000, isUf: true }
+  }
+  return { number: 0, isUf: false }
+}
+
+function createGallery(img: string): string[] {
+  return [
+    img,
+    `${img}&auto=format&fit=crop&w=1200`,
+    `${img}&auto=format&fit=crop&w=1600`,
+    `${img}&auto=format&fit=crop&w=800`,
+  ]
 }
 
 export const properties: Property[] = [
@@ -31,6 +64,8 @@ export const properties: Property[] = [
     bathrooms: 1,
     image:
       "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop",
+    gallery: createGallery("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop"),
+    tourEnabled: true,
     tag: "Oportunidad",
   },
   {
@@ -47,6 +82,8 @@ export const properties: Property[] = [
     bathrooms: 2,
     image:
       "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop",
+    gallery: createGallery("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop"),
+    tourEnabled: true,
     tag: "Exclusiva",
   },
   {
@@ -63,6 +100,8 @@ export const properties: Property[] = [
     bathrooms: 2,
     image:
       "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop",
+    gallery: createGallery("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop"),
+    tourEnabled: true,
     tag: "Destacada",
   },
   {
@@ -79,6 +118,8 @@ export const properties: Property[] = [
     bathrooms: 2,
     image:
       "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=1200&auto=format&fit=crop",
+    gallery: createGallery("https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=1200&auto=format&fit=crop"),
+    tourEnabled: true,
     tag: "Nuevo",
   },
   {
@@ -95,6 +136,8 @@ export const properties: Property[] = [
     bathrooms: 2,
     image:
       "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop",
+    gallery: createGallery("https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop"),
+    tourEnabled: true,
   },
   {
     id: "6",
@@ -110,6 +153,8 @@ export const properties: Property[] = [
     bathrooms: 1,
     image:
       "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1200&auto=format&fit=crop",
+    gallery: createGallery("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1200&auto=format&fit=crop"),
+    tourEnabled: true,
     tag: "Destacada",
   },
   {
@@ -126,6 +171,8 @@ export const properties: Property[] = [
     bathrooms: 2,
     image:
       "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1200&auto=format&fit=crop",
+    gallery: createGallery("https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1200&auto=format&fit=crop"),
+    tourEnabled: false,
   },
   {
     id: "8",
@@ -141,6 +188,8 @@ export const properties: Property[] = [
     bathrooms: 3,
     image:
       "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200&auto=format&fit=crop",
+    gallery: createGallery("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200&auto=format&fit=crop"),
+    tourEnabled: true,
     tag: "Oportunidad",
   },
 ]
