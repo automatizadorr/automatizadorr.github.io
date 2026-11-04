@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router-dom"
-import { Bath, BedDouble, ChevronLeft, Heart, Maximize, Share2, GalleryView } from "lucide-react"
+import { Bath, BedDouble, ChevronLeft, Heart, Maximize, Share2, Images } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -139,7 +139,7 @@ export function PropertyDetailPage() {
               onClick={() => setGalleryOpen(true)}
               className="absolute right-4 bottom-4 z-20 flex items-center gap-2 rounded-full bg-black/60 px-3 py-2 text-white hover:bg-black/80"
             >
-              <GalleryView className="size-4" />
+              <Images className="size-4" />
               Tour
             </button>
           )}

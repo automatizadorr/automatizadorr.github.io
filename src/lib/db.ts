@@ -19,6 +19,8 @@ export interface PropertyRow {
   sort_order: number
   created_at: string
   updated_at?: string
+  gallery?: string[]
+  tourEnabled?: boolean
 }
 
 export type LeadStatus = "nuevo" | "contactado" | "visita" | "oferta" | "cerrado" | "perdido"

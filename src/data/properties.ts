@@ -18,28 +18,6 @@ export interface Property {
   tag?: string
 }
 
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .replace(/-+/g, "-")
-}
-
-function parsePrice(p: string): { number: number; isUf: boolean } {
-  const ufMatch = p.match(/^([\d.,]+)\s*UF$/i)
-  const clpMatch = p.match(/^\$\s*([\d.,]+)(?:,\s*\d{3})?(?:\.\d+)?$/i)
-  if (ufMatch) {
-    const num = ufMatch[1].replace(/[,.]/g, "")
-    return { number: parseFloat(num), isUf: true }
-  }
-  if (clpMatch) {
-    const num = clpMatch[1].replace(/[,.]/g, "")
-    return { number: parseFloat(num) / 1000000, isUf: true }
-  }
-  return { number: 0, isUf: false }
-}
-
 function createGallery(img: string): string[] {
   return [
     img,

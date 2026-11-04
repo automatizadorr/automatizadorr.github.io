@@ -126,6 +126,7 @@ export function PropertiesSection() {
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, "-")
             .replace(/^-+|-+$/g, "")
+        const gallery = r.gallery || [r.image ?? ""]
         return {
           slug,
           id: r.id,
@@ -139,6 +140,8 @@ export function PropertiesSection() {
           bedrooms: r.bedrooms ?? 0,
           bathrooms: r.bathrooms ?? 0,
           image: r.image ?? "",
+          gallery,
+          tourEnabled: r.tourEnabled ?? true,
           tag: r.tag ?? undefined,
         }
       })
