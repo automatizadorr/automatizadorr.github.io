@@ -17,6 +17,11 @@ const services = [
   "Gestión integral",
 ]
 
+const tools = [
+  { label: "Comparar propiedades", to: "/comparar" },
+  { label: "Calculadora hipotecaria", to: "/calcular" },
+]
+
 export function Footer() {
   return (
     <footer className="relative z-10 bg-gradient-to-b from-primary/90 via-primary/55 to-transparent text-primary-foreground backdrop-blur-[2px]">
@@ -73,6 +78,24 @@ export function Footer() {
               {services.map((s) => (
                 <li key={s} className="text-primary-foreground/70">
                   {s}
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Herramientas">
+            <h3 className="mb-4 text-sm font-semibold tracking-widest text-accent uppercase">
+              Herramientas
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              {tools.map((t) => (
+                <li key={t.label}>
+                  <Link
+                    to={t.to}
+                    className="text-primary-foreground/70 transition-colors hover:text-accent"
+                  >
+                    {t.label}
+                  </Link>
                 </li>
               ))}
             </ul>
