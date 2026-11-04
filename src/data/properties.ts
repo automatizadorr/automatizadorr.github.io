@@ -42,7 +42,12 @@ export const properties: Property[] = [
     bathrooms: 1,
     image:
       "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop",
-    gallery: createGallery("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop"),
+    gallery: [
+      "props/quinta-normal/foto-01-1600.webp",
+      "props/quinta-normal/foto-02-480.webp",
+      "props/quinta-normal/foto-03-480.webp",
+      "props/quinta-normal/foto-04-480.webp",
+    ],
     tourEnabled: true,
     tag: "Oportunidad",
   },
