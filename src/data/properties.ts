@@ -2,10 +2,13 @@ export type Operacion = "Compra" | "Arriendo"
 
 export interface Property {
   id: string
+  slug: string
   title: string
   zone: string
   operation: Operacion
   price: string
+  priceNumber: number
+  isUf: boolean
   m2: number
   bedrooms: number
   bathrooms: number
@@ -16,10 +19,13 @@ export interface Property {
 export const properties: Property[] = [
   {
     id: "1",
+    slug: "departamento-luminoso-junto-al-metro",
     title: "Departamento luminoso junto al metro",
     zone: "Quinta Normal",
     operation: "Compra",
     price: "8.200 UF",
+    priceNumber: 8200,
+    isUf: true,
     m2: 68,
     bedrooms: 2,
     bathrooms: 1,
@@ -29,10 +35,13 @@ export const properties: Property[] = [
   },
   {
     id: "2",
+    slug: "casa-patrimonial-restaurada-en-yungay",
     title: "Casa patrimonial restaurada en Yungay",
     zone: "Santiago Centro",
     operation: "Compra",
     price: "14.500 UF",
+    priceNumber: 14500,
+    isUf: true,
     m2: 160,
     bedrooms: 4,
     bathrooms: 2,
@@ -42,10 +51,13 @@ export const properties: Property[] = [
   },
   {
     id: "3",
+    slug: "atico-con-terraza-en-providencia",
     title: "Ático con terraza en Providencia",
     zone: "Providencia",
     operation: "Compra",
     price: "18.900 UF",
+    priceNumber: 18900,
+    isUf: true,
     m2: 110,
     bedrooms: 3,
     bathrooms: 2,
@@ -55,10 +67,13 @@ export const properties: Property[] = [
   },
   {
     id: "4",
+    slug: "departamento-nuevo-con-bodega",
     title: "Departamento nuevo con bodega",
     zone: "Ñuñoa",
     operation: "Compra",
     price: "11.300 UF",
+    priceNumber: 11300,
+    isUf: true,
     m2: 82,
     bedrooms: 3,
     bathrooms: 2,
@@ -68,10 +83,13 @@ export const properties: Property[] = [
   },
   {
     id: "5",
+    slug: "casa-familiar-con-patio-grande",
     title: "Casa familiar con patio grande",
     zone: "La Florida",
     operation: "Compra",
     price: "9.800 UF",
+    priceNumber: 9800,
+    isUf: true,
     m2: 140,
     bedrooms: 4,
     bathrooms: 2,
@@ -80,10 +98,13 @@ export const properties: Property[] = [
   },
   {
     id: "6",
+    slug: "loft-de-diseño-en-barrio-italia",
     title: "Loft de diseño en Barrio Italia",
     zone: "Providencia",
     operation: "Arriendo",
     price: "$ 620.000/mes",
+    priceNumber: 0.62,
+    isUf: false,
     m2: 55,
     bedrooms: 1,
     bathrooms: 1,
@@ -93,10 +114,13 @@ export const properties: Property[] = [
   },
   {
     id: "7",
+    slug: "amoblado-con-vista-en-sanhattan",
     title: "Amoblado con vista en Sanhattan",
     zone: "Las Condes",
     operation: "Arriendo",
     price: "$ 950.000/mes",
+    priceNumber: 0.95,
+    isUf: false,
     m2: 85,
     bedrooms: 2,
     bathrooms: 2,
@@ -105,10 +129,13 @@ export const properties: Property[] = [
   },
   {
     id: "8",
+    slug: "casa-con-quincho-y-piscina",
     title: "Casa con quincho y piscina",
     zone: "Maipú",
     operation: "Compra",
     price: "10.500 UF",
+    priceNumber: 10500,
+    isUf: true,
     m2: 170,
     bedrooms: 4,
     bathrooms: 3,
@@ -127,4 +154,4 @@ export const zonas = [
   "La Florida",
   "Maipú",
   "La Reina",
-]
+] as const

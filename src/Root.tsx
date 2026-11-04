@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom"
 import App from "./App"
 import { SectionPage } from "@/components/site/section-page"
 import { PropertiesSection } from "@/components/site/properties-section"
+import { PropertyDetailPage } from "@/components/site/property-detail"
 import { TipsSection } from "@/components/site/tips-section"
 import { TestimonialsSection } from "@/components/site/testimonials-section"
 import { ContactSection } from "@/components/site/contact-section"
@@ -17,6 +18,7 @@ export default function Root() {
         <Route path="/" element={<App />} />
         <Route element={<SectionPage />}>
           <Route path="/propiedades" element={<PropertiesSection />} />
+          <Route path="/propiedades/:id" element={<PropertyDetailPage />} />
           <Route path="/tips" element={<TipsSection />} />
           <Route path="/testimonios" element={<TestimonialsSection />} />
           <Route path="/contacto" element={<ContactSection />} />

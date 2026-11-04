@@ -4,6 +4,7 @@ export type PropertyStatus = "publicada" | "borrador" | "cerrada"
 
 export interface PropertyRow {
   id: string
+  slug?: string
   title: string
   zone: string
   operation: "Compra" | "Arriendo"
@@ -17,6 +18,7 @@ export interface PropertyRow {
   featured: boolean
   sort_order: number
   created_at: string
+  updated_at?: string
 }
 
 export type LeadStatus = "nuevo" | "contactado" | "visita" | "oferta" | "cerrado" | "perdido"
@@ -67,13 +69,29 @@ export async function fetchPublicProperties(): Promise<PropertyRow[]> {
     const sb = requireSupabase()
     const { data, error } = await sb
       .from("properties")
-      .select("*")
+      .select("id, slug, title, zone, operation, price, m2, bedrooms, bathrooms, image, tag, status, featured, sort_order")
       .eq("status", "publicada")
       .order("sort_order")
     if (error || !data) return []
     return data as PropertyRow[]
   } catch {
     return []
+  }
+}
+
+export async function fetchPropertyBySlug(slug: string): Promise<PropertyRow | null> {
+  try {
+    const sb = requireSupabase()
+    const { data, error } = await sb
+      .from("properties")
+      .select("id, slug, title, zone, operation, price, m2, bedrooms, bathrooms, image, tag, status, featured, sort_order")
+      .eq("slug", slug)
+      .eq("status", "publicada")
+      .single()
+    if (error || !data) return null
+    return data as PropertyRow
+  } catch {
+    return null
   }
 }
 
