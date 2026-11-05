@@ -56,53 +56,59 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contacto" className="scroll-mt-20 px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-      <div className="mx-auto grid max-w-7xl gap-10 rounded-3xl border border-border/60 bg-card px-4 py-10 shadow-xl sm:px-8 sm:py-14 lg:grid-cols-2 lg:gap-16 lg:px-12">
+    <section id="contacto" className="scroll-mt-20 relative px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-24 overflow-hidden">
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url('/contact/background.webp')" }}
+        aria-hidden="true"
+      />
+      <div className="absolute inset-0 bg-[#00214A]/90" aria-hidden="true" />
+      <div className="relative z-10 mx-auto max-w-7xl grid gap-10 rounded-3xl border border-white/20 bg-white/10 px-4 py-10 backdrop-blur-md shadow-2xl sm:px-8 sm:py-14 lg:grid-cols-2 lg:gap-16 lg:px-12">
         <BlurFade inView direction="up" className="flex flex-col justify-center">
-          <p className="mb-3 text-sm font-semibold tracking-[0.2em] text-accent uppercase">
+          <p className="mb-3 text-sm font-semibold tracking-[0.2em] text-[#B00911] uppercase">
             Hablemos
           </p>
-          <h2 className="font-display text-3xl font-bold sm:text-4xl lg:text-5xl">
+          <h2 className="font-display text-3xl font-bold sm:text-4xl lg:text-5xl text-white">
             Agenda una visita sin compromiso
           </h2>
-          <p className="mt-4 max-w-md text-base text-muted-foreground sm:text-lg">
+          <p className="mt-4 max-w-md text-base text-white/85 sm:text-lg">
             Cuéntanos qué hogar imaginas y te proponemos propiedades esta misma
             semana. Sin presión y sin letra pequeña.
           </p>
 
           <ul className="mt-8 space-y-4 text-sm [overflow-wrap:anywhere]">
             <li className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-lg bg-primary/5 text-accent">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-white/10 text-[#B00911]">
                 <Phone className="size-4" aria-hidden="true" />
               </span>
-              <a href="tel:+56956453047" className="font-medium hover:text-accent">
+              <a href="tel:+56956453047" className="font-medium text-white hover:text-[#B00911] transition-colors">
                 +56 9 5645 3047
               </a>
             </li>
             <li className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-lg bg-primary/5 text-accent">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-white/10 text-[#B00911]">
                 <Mail className="size-4" aria-hidden="true" />
               </span>
               <a
                 href="mailto:contacto@fontevillapropiedades.cl"
-                className="font-medium hover:text-accent"
+                className="font-medium text-white hover:text-[#B00911] transition-colors"
               >
                 contacto@fontevillapropiedades.cl
               </a>
             </li>
             <li className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-lg bg-primary/5 text-accent">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-white/10 text-[#B00911]">
                 <MapPin className="size-4" aria-hidden="true" />
               </span>
-              <span className="font-medium">
+              <span className="font-medium text-white">
                 Quinta Normal, Santiago de Chile
               </span>
             </li>
             <li className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-lg bg-primary/5 text-accent">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-white/10 text-[#B00911]">
                 <Clock className="size-4" aria-hidden="true" />
               </span>
-              <span className="font-medium">
+              <span className="font-medium text-white">
                 Lun a Vie 9:30–19:00 · Sáb 10:00–14:00
               </span>
             </li>
@@ -110,7 +116,7 @@ export function ContactSection() {
         </BlurFade>
 
         <BlurFade inView direction="up" delay={0.12}>
-          <Card className="border-border/70 shadow-lg">
+          <Card className="border-white/20 bg-white/10 shadow-2xl backdrop-blur-md">
             <CardContent className="p-6 sm:p-8">
               {sent ? (
                 <div
@@ -118,19 +124,19 @@ export function ContactSection() {
                   role="status"
                 >
                   <CheckCircle2
-                    className="size-14 text-accent"
+                    className="size-14 text-[#B00911]"
                     aria-hidden="true"
                   />
-                  <h3 className="font-display text-2xl font-semibold">
+                  <h3 className="font-display text-2xl font-semibold text-white">
                     ¡Mensaje enviado!
                   </h3>
-                  <p className="max-w-sm text-muted-foreground">
+                  <p className="max-w-sm text-white/85">
                     Gracias por escribirnos. Te contactaremos en menos de 24
                     horas laborables.
                   </p>
                   <button
                     onClick={() => setSent(false)}
-                    className="cursor-pointer text-sm font-semibold text-accent underline-offset-4 hover:underline"
+                    className="cursor-pointer text-sm font-semibold text-[#B00911] underline-offset-4 hover:underline transition-colors"
                   >
                     Enviar otro mensaje
                   </button>
@@ -138,7 +144,7 @@ export function ContactSection() {
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div className="space-y-2">
-                    <Label htmlFor="nombre">Nombre</Label>
+                    <Label htmlFor="nombre" className="text-white/90">Nombre</Label>
                     <Input
                       id="nombre"
                       name="nombre"
@@ -147,13 +153,13 @@ export function ContactSection() {
                       aria-invalid={!!errors.nombre}
                     />
                     {errors.nombre && (
-                      <p className="text-sm text-destructive">{errors.nombre}</p>
+                      <p className="text-sm text-[#B00911]">{errors.nombre}</p>
                     )}
                   </div>
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div className="space-y-2">
-                      <Label htmlFor="email">Email</Label>
+                      <Label htmlFor="email" className="text-white/90">Email</Label>
                       <Input
                         id="email"
                         name="email"
@@ -163,13 +169,13 @@ export function ContactSection() {
                         aria-invalid={!!errors.email}
                       />
                       {errors.email && (
-                        <p className="text-sm text-destructive">{errors.email}</p>
+                        <p className="text-sm text-[#B00911]">{errors.email}</p>
                       )}
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="telefono">
+                      <Label htmlFor="telefono" className="text-white/90">
                         Teléfono{" "}
-                        <span className="font-normal text-muted-foreground">
+                        <span className="font-normal text-white/60">
                           (opcional)
                         </span>
                       </Label>
@@ -182,7 +188,7 @@ export function ContactSection() {
                         aria-invalid={!!errors.telefono}
                       />
                       {errors.telefono && (
-                        <p className="text-sm text-destructive">
+                        <p className="text-sm text-[#B00911]">
                           {errors.telefono}
                         </p>
                       )}
@@ -190,7 +196,7 @@ export function ContactSection() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="mensaje">Mensaje</Label>
+                    <Label htmlFor="mensaje" className="text-white/90">Mensaje</Label>
                     <Textarea
                       id="mensaje"
                       name="mensaje"
@@ -199,16 +205,16 @@ export function ContactSection() {
                       aria-invalid={!!errors.mensaje}
                     />
                     {errors.mensaje && (
-                      <p className="text-sm text-destructive">{errors.mensaje}</p>
+                      <p className="text-sm text-[#B00911]">{errors.mensaje}</p>
                     )}
                   </div>
 
                   <ShimmerButton
                     type="submit"
-                    background="#C6A15B"
+                    background="#B00911"
                     shimmerColor="#ffffff"
                     disabled={sending}
-                    className="w-full text-sm font-semibold text-[#0B1F3A] disabled:opacity-60"
+                    className="w-full text-sm font-semibold text-white disabled:opacity-60"
                   >
                     <span className="flex items-center gap-2">
                       <Send className="size-4" aria-hidden="true" />
@@ -217,7 +223,7 @@ export function ContactSection() {
                   </ShimmerButton>
 
                   {sendError && (
-                    <p role="alert" className="text-sm text-destructive">
+                    <p role="alert" className="text-sm text-[#B00911]">
                       No pudimos registrar tu mensaje. Inténtalo de nuevo o escríbele directo por WhatsApp.
                     </p>
                   )}
@@ -226,7 +232,7 @@ export function ContactSection() {
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-lg border border-[#25D366]/50 py-2.5 text-sm font-semibold text-[#1D9E4F] transition-colors hover:bg-[#25D366]/10"
+                    className="flex items-center justify-center gap-2 rounded-lg border border-white/40 bg-white/10 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20 hover:border-white/60"
                   >
                     <WhatsAppIcon className="size-4" />
                     O escríbele directo a Cynthia por WhatsApp
