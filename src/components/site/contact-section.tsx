@@ -56,59 +56,65 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contacto" className="scroll-mt-20 relative px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-24 overflow-hidden">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/contact/background.webp')" }}
-        aria-hidden="true"
-      />
-      <div className="absolute inset-0 bg-[#00214A]/90" aria-hidden="true" />
-      <div className="relative z-10 mx-auto max-w-7xl grid gap-10 rounded-3xl border border-white/20 bg-white/10 px-4 py-10 backdrop-blur-md shadow-2xl sm:px-8 sm:py-14 lg:grid-cols-2 lg:gap-16 lg:px-12">
+    <section id="contacto" className="scroll-mt-20 relative px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+      {/* Imagen principal arriba de la tarjeta */}
+      <div className="mx-auto max-w-7xl rounded-3xl overflow-hidden shadow-xl border border-white/20 mb-12">
+        <img
+          src="/contact/background.webp"
+          alt="Fachada departamento Quinta Normal"
+          className="size-full object-cover object-center"
+          loading="eager"
+          width={1920}
+          height={1080}
+        />
+      </div>
+
+      <div className="mx-auto max-w-7xl grid gap-10 rounded-3xl border border-white/20 bg-white px-4 py-10 shadow-2xl sm:px-8 sm:py-14 lg:grid-cols-2 lg:gap-16 lg:px-12">
         <BlurFade inView direction="up" className="flex flex-col justify-center">
           <p className="mb-3 text-sm font-semibold tracking-[0.2em] text-[#B00911] uppercase">
             Hablemos
           </p>
-          <h2 className="font-display text-3xl font-bold sm:text-4xl lg:text-5xl text-white">
+          <h2 className="font-display text-3xl font-bold sm:text-4xl lg:text-5xl text-[#00214A]">
             Agenda una visita sin compromiso
           </h2>
-          <p className="mt-4 max-w-md text-base text-white/85 sm:text-lg">
+          <p className="mt-4 max-w-md text-base text-[#00214A]/85 sm:text-lg">
             Cuéntanos qué hogar imaginas y te proponemos propiedades esta misma
             semana. Sin presión y sin letra pequeña.
           </p>
 
           <ul className="mt-8 space-y-4 text-sm [overflow-wrap:anywhere]">
             <li className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-lg bg-white/10 text-[#B00911]">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-[#B00911]/10 text-[#B00911]">
                 <Phone className="size-4" aria-hidden="true" />
               </span>
-              <a href="tel:+56956453047" className="font-medium text-white hover:text-[#B00911] transition-colors">
+              <a href="tel:+56956453047" className="font-medium text-[#00214A] hover:text-[#B00911] transition-colors">
                 +56 9 5645 3047
               </a>
             </li>
             <li className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-lg bg-white/10 text-[#B00911]">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-[#B00911]/10 text-[#B00911]">
                 <Mail className="size-4" aria-hidden="true" />
               </span>
               <a
                 href="mailto:contacto@fontevillapropiedades.cl"
-                className="font-medium text-white hover:text-[#B00911] transition-colors"
+                className="font-medium text-[#00214A] hover:text-[#B00911] transition-colors"
               >
                 contacto@fontevillapropiedades.cl
               </a>
             </li>
             <li className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-lg bg-white/10 text-[#B00911]">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-[#B00911]/10 text-[#B00911]">
                 <MapPin className="size-4" aria-hidden="true" />
               </span>
-              <span className="font-medium text-white">
+              <span className="font-medium text-[#00214A]">
                 Quinta Normal, Santiago de Chile
               </span>
             </li>
             <li className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-lg bg-white/10 text-[#B00911]">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-[#B00911]/10 text-[#B00911]">
                 <Clock className="size-4" aria-hidden="true" />
               </span>
-              <span className="font-medium text-white">
+              <span className="font-medium text-[#00214A]">
                 Lun a Vie 9:30–19:00 · Sáb 10:00–14:00
               </span>
             </li>
@@ -116,7 +122,7 @@ export function ContactSection() {
         </BlurFade>
 
         <BlurFade inView direction="up" delay={0.12}>
-          <Card className="border-white/20 bg-white/10 shadow-2xl backdrop-blur-md">
+          <Card className="border-[#B00911]/30 shadow-xl">
             <CardContent className="p-6 sm:p-8">
               {sent ? (
                 <div
@@ -127,10 +133,10 @@ export function ContactSection() {
                     className="size-14 text-[#B00911]"
                     aria-hidden="true"
                   />
-                  <h3 className="font-display text-2xl font-semibold text-white">
+                  <h3 className="font-display text-2xl font-semibold text-[#00214A]">
                     ¡Mensaje enviado!
                   </h3>
-                  <p className="max-w-sm text-white/85">
+                  <p className="max-w-sm text-[#00214A]/85">
                     Gracias por escribirnos. Te contactaremos en menos de 24
                     horas laborables.
                   </p>
@@ -144,7 +150,7 @@ export function ContactSection() {
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div className="space-y-2">
-                    <Label htmlFor="nombre" className="text-white/90">Nombre</Label>
+                    <Label htmlFor="nombre" className="text-[#00214A]/90">Nombre</Label>
                     <Input
                       id="nombre"
                       name="nombre"
@@ -159,7 +165,7 @@ export function ContactSection() {
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div className="space-y-2">
-                      <Label htmlFor="email" className="text-white/90">Email</Label>
+                      <Label htmlFor="email" className="text-[#00214A]/90">Email</Label>
                       <Input
                         id="email"
                         name="email"
@@ -173,9 +179,9 @@ export function ContactSection() {
                       )}
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="telefono" className="text-white/90">
+                      <Label htmlFor="telefono" className="text-[#00214A]/90">
                         Teléfono{" "}
-                        <span className="font-normal text-white/60">
+                        <span className="font-normal text-[#00214A]/60">
                           (opcional)
                         </span>
                       </Label>
@@ -196,7 +202,7 @@ export function ContactSection() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="mensaje" className="text-white/90">Mensaje</Label>
+                    <Label htmlFor="mensaje" className="text-[#00214A]/90">Mensaje</Label>
                     <Textarea
                       id="mensaje"
                       name="mensaje"
@@ -232,7 +238,7 @@ export function ContactSection() {
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-lg border border-white/40 bg-white/10 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20 hover:border-white/60"
+                    className="flex items-center justify-center gap-2 rounded-lg border border-[#B00911]/40 bg-[#B00911]/10 py-2.5 text-sm font-semibold text-[#B00911] transition-colors hover:bg-[#B00911]/20 hover:border-[#B00911]/60"
                   >
                     <WhatsAppIcon className="size-4" />
                     O escríbele directo a Cynthia por WhatsApp
