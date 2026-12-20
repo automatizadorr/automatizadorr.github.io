@@ -41,11 +41,18 @@ export function Navbar() {
     >
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center gap-2.5" aria-label="Fontecilla Propiedades, ir al inicio">
-          <span className="flex size-9 items-center justify-center rounded-lg bg-accent">
-            <span className="font-display text-lg leading-none font-bold text-accent-foreground">
-              F
-            </span>
-          </span>
+          <img 
+            src="/logo-main.gif" 
+            alt="Fontecilla Propiedades" 
+            className="size-9"
+            onError={(e) => {
+              // Fallback al texto si el GIF falla
+              const span = document.createElement('span');
+              span.className = 'flex size-9 items-center justify-center rounded-lg bg-accent';
+              span.innerHTML = '<span class="font-display text-lg leading-none font-bold text-accent-foreground">F</span>';
+              e.currentTarget.parentNode?.replaceChild(span, e.currentTarget);
+            }}
+          />
           <span className="text-left leading-none">
             <span className="block font-display text-xl font-bold text-white">
               Fontecilla
