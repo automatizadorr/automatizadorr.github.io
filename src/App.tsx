@@ -6,8 +6,9 @@ import { Footer } from "@/components/site/footer"
 import { HeroVideo } from "@/components/site/hero-video"
 import { Hero } from "@/components/site/hero"
 import { Navbar } from "@/components/site/navbar"
-import { InfographicSection } from "@/components/site/infographic-section"
+import { PropertiesSection } from "@/components/site/properties-section"
 import { ZonesMarquee } from "@/components/site/zones-marquee"
+import { InfographicSection } from "@/components/site/infographic-section"
 import { WhatsAppFab } from "@/components/site/whatsapp-fab"
 
 export default function App() {
@@ -24,10 +25,13 @@ export default function App() {
 
   return (
     <SmoothScroll>
+      {/* Video hero solo en home */}
       {location.pathname === "/" && <HeroVideo />}
       <Navbar />
       <main className="relative z-10">
         <Hero />
+        {/* Propiedades debajo del hero */}
+        <PropertiesSection />
         <ZonesMarquee />
         <InfographicSection />
       </main>
