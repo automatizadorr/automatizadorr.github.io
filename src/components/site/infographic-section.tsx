@@ -24,7 +24,7 @@ export function InfographicSection() {
         <dl className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
           {stats.map((s, i) => (
             <BlurFade key={s.label} inView direction="up" delay={i * 0.08}>
-              <div className="rounded-2xl border border-white/20 bg-primary/45 px-3 py-6 text-center shadow-lg backdrop-blur-xl sm:px-4 sm:py-8">
+              <div className="rounded-2xl border border-white/20 bg-primary/70 px-3 py-6 text-center shadow-lg sm:px-4 sm:py-8">
                 <dd className="font-display text-3xl font-bold text-accent [text-shadow:0_2px_14px_rgba(0,0,0,0.45)] sm:text-5xl">
                   <NumberTicker value={s.value} className="text-inherit" />
                   {s.suffix}
@@ -49,7 +49,7 @@ export function InfographicSection() {
         <div className="grid gap-4 sm:gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {pasos.map((step, index) => (
             <BlurFade key={step.titulo} inView direction="up" delay={index * 0.12}>
-              <div className="h-full rounded-2xl border border-white/20 bg-primary/45 p-5 shadow-lg backdrop-blur-xl sm:p-6">
+              <div className="h-full rounded-2xl border border-white/20 bg-primary/70 p-5 shadow-lg sm:p-6">
                 <div className="mb-3 inline-flex size-10 items-center justify-center rounded-full border border-accent/40 bg-accent/20 text-accent">
                   <span className="text-sm font-bold">{index + 1}</span>
                 </div>

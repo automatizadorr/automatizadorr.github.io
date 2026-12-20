@@ -31,7 +31,7 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-28 pb-16 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-xs font-semibold tracking-widest text-accent uppercase backdrop-blur-sm">
+          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/15 px-4 py-1.5 text-xs font-semibold tracking-widest text-accent uppercase">
             Arquitectura · Urbanismo · Propiedades
           </span>
 
@@ -50,7 +50,7 @@ export function Hero() {
             />
           </div>
 
-          <Card className="mt-8 border-white/10 bg-card/95 p-4 shadow-2xl backdrop-blur sm:mt-10 sm:p-5">
+          <Card className="mt-8 border-white/10 bg-card p-4 shadow-2xl sm:mt-10 sm:p-5">
             <form
               className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end"
               onSubmit={(e) => {

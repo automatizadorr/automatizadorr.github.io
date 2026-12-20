@@ -57,7 +57,7 @@ function PropertyCard({ property, isFav, onToggle }: { property: Property; isFav
         )}
         <Badge
           variant="secondary"
-          className="absolute top-3 right-3 bg-primary/85 font-medium text-primary-foreground backdrop-blur"
+          className="absolute top-3 right-3 bg-primary/95 font-medium text-primary-foreground"
         >
           {property.operation}
         </Badge>

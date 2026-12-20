@@ -24,7 +24,7 @@ const tools = [
 
 export function Footer() {
   return (
-    <footer className="relative z-10 bg-gradient-to-b from-primary/90 via-primary/55 to-transparent text-primary-foreground backdrop-blur-[2px]">
+    <footer className="relative z-10 bg-gradient-to-b from-primary/90 via-primary/55 to-transparent text-primary-foreground">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 [text-shadow:0_1px_8px_rgba(11,31,58,0.55)]">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>

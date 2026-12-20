@@ -75,11 +75,11 @@ export function TestimonialsSection() {
               ))}
             </CarouselContent>
             <CarouselPrevious
-              className="left-0 cursor-pointer bg-card/90 shadow-md backdrop-blur"
+              className="left-0 cursor-pointer bg-card shadow-md"
               aria-label="Anterior"
             />
             <CarouselNext
-              className="right-0 cursor-pointer bg-card/90 shadow-md backdrop-blur"
+              className="right-0 cursor-pointer bg-card shadow-md"
               aria-label="Siguiente"
             />
           </Carousel>

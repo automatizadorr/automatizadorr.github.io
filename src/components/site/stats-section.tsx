@@ -15,7 +15,7 @@ export function StatsSection() {
         <dl className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
           {stats.map((s, i) => (
             <BlurFade key={s.label} inView direction="up" delay={i * 0.08}>
-              <div className="rounded-2xl border border-white/15 bg-primary/40 px-4 py-8 text-center text-primary-foreground backdrop-blur-md">
+              <div className="rounded-2xl border border-white/15 bg-primary/65 px-4 py-8 text-center text-primary-foreground">
                 <dd className="font-display text-5xl font-bold text-accent [text-shadow:0_2px_20px_rgba(11,31,58,0.6)] sm:text-6xl">
                   <NumberTicker value={s.value} className="text-inherit" />
                   {s.suffix}

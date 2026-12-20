@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom"
 
 import { SmoothScroll } from "@/components/providers/smooth-scroll"
 import { Footer } from "@/components/site/footer"
-import { GlobalScrub } from "@/components/site/global-scrub"
+import { HeroVideo } from "@/components/site/hero-video"
 import { Hero } from "@/components/site/hero"
 import { Navbar } from "@/components/site/navbar"
 import { InfographicSection } from "@/components/site/infographic-section"
@@ -24,7 +24,7 @@ export default function App() {
 
   return (
     <SmoothScroll>
-      <GlobalScrub />
+      <HeroVideo />
       <Navbar />
       <main className="relative z-10">
         <Hero />
