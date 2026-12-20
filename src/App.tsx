@@ -24,7 +24,7 @@ export default function App() {
 
   return (
     <SmoothScroll>
-      <HeroVideo />
+      {location.pathname === "/" && <HeroVideo />}
       <Navbar />
       <main className="relative z-10">
         <Hero />

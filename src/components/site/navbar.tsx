@@ -41,6 +41,19 @@ export function Navbar() {
         scrolled ? "border-b border-accent/20 shadow-cyan-500/20" : ""
       }`}
     >
+      {/* IA WhatsApp flotante en esquina superior derecha */}
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat IA 24/7 - Asistente Hunama IA - WhatsApp +1 202-908-7457"
+        className="fixed top-4 right-4 z-[60] flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 px-3 py-2 text-white font-semibold text-sm shadow-[0_0_15px_rgba(34,211,255,0.5)] hover:scale-105 transition-all duration-300"
+      >
+        <IAIndicatorIcon className="size-4 animate-pulse" />
+        <WhatsAppIcon className="size-4" />
+        <span className="hidden sm:inline">IA 24/7</span>
+      </a>
+      
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 border-b border-gray-200">
         
         {/* Cyberpunk glowing line */}
@@ -96,10 +109,11 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
+        {/* WhatsApp IA solo en desktop */}
+        <div className="hidden sm:flex items-center gap-3">
           <Button
             asChild
-            className="hidden group overflow-hidden bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-semibold hover:from-cyan-600 hover:to-purple-600 transition-all duration-300 shadow-[0_0_10px_rgba(34,211,255,0.5)] hover:shadow-[0_0_20px_rgba(34,211,255,0.7)] sm:inline-flex"
+            className="bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-semibold hover:from-cyan-600 hover:to-purple-600 transition-all duration-300 shadow-[0_0_10px_rgba(34,211,255,0.5)] hover:shadow-[0_0_20px_rgba(34,211,255,0.7)]"
           >
             <a
               href={WHATSAPP_URL}
@@ -109,9 +123,8 @@ export function Navbar() {
               className="flex items-center gap-2"
             >
               <IAIndicatorIcon className="size-4 animate-pulse" />
-              <WhatsAppIcon className="size-4 group-hover:scale-110 transition-transform duration-300" />
-              <span className="hidden xl:inline">+1 202-908-7457</span>
-              <span className="xl:hidden">IA 24/7</span>
+              <WhatsAppIcon className="size-4" />
+              +1 202-908-7457
             </a>
           </Button>
 
@@ -159,7 +172,7 @@ export function Navbar() {
                   <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                     <IAIndicatorIcon className="size-4 mr-2 animate-pulse" />
                     <WhatsAppIcon className="size-4" />
-                    IA 24/7 +1 202-908-7457
+                    IA 24/7
                   </a>
                 </Button>
               </nav>
