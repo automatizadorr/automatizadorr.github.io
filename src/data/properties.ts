@@ -16,31 +16,43 @@ export interface Property {
   gallery: string[]
   tourEnabled: boolean
   tag?: string
+  address?: string
+  code?: string
+  description?: string
+  totalImages?: number
+  sourceUrl?: string
 }
 
 export const properties: Property[] = [
   {
-    id: "demo-1",
-    slug: "departamento-luminoso-junto-al-metro",
-    title: "Departamento luminoso junto al metro",
-    zone: "Quinta Normal",
+    id: "KP513938",
+    slug: "casa-parque-central-quilicura",
+    title: "Espectacular casa en Parque Central",
+    zone: "Quilicura",
     operation: "Compra",
-    price: "8.200 UF",
-    priceNumber: 8200,
-    isUf: true,
-    m2: 68,
-    bedrooms: 2,
-    bathrooms: 1,
-    image:
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop",
+    price: "$250.000.000",
+    priceNumber: 250,
+    isUf: false,
+    m2: 100,
+    bedrooms: 6,
+    bathrooms: 2,
+    image: "/props/quilicura/foto-01.webp",
     gallery: [
-      "props/quinta-normal/foto-01-1600.webp",
-      "props/quinta-normal/foto-02-480.webp",
-      "props/quinta-normal/foto-03-480.webp",
-      "props/quinta-normal/foto-04-480.webp",
+      "/props/quilicura/foto-01.webp",
+      "/props/quilicura/foto-02.webp",
+      "/props/quilicura/foto-03.webp",
+      "/props/quilicura/foto-04.webp",
+      "/props/quilicura/foto-05.webp",
     ],
     tourEnabled: true,
-    tag: "Demostración",
+    tag: "Baño privado",
+    address: "La Coruña 400, Norte de Quilicura",
+    code: "KP513938",
+    description:
+      "Casa amplia y luminosa en el sector de Parque Central, pensada para familias que buscan espacio, comodidad y conectividad. Un dormitorio con baño privado en el primer nivel y cinco dormitorios adicionales en el segundo. Cocina equipada con muebles a medida, estacionamiento cubierto y patio trasero techado.",
+    totalImages: 27,
+    sourceUrl:
+      "https://www.portalinmobiliario.com/MLC-4673426852-espectacular-casa-en-parque-central-quilicura-_JM",
   },
 ]
 
@@ -53,4 +65,5 @@ export const zonas = [
   "La Florida",
   "Maipú",
   "La Reina",
+  "Quilicura",
 ] as const

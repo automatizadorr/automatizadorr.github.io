@@ -30,6 +30,7 @@ const ZONAS = [
   "La Florida",
   "Maipú",
   "La Reina",
+  "Quilicura",
 ]
 
 const STATUS_LABEL: Record<PropertyStatus, string> = {

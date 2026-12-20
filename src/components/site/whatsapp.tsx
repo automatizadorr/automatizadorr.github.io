@@ -1,5 +1,8 @@
+export const WHATSAPP_BASE = "https://wa.me/56956453047"
+
 export const WHATSAPP_URL =
-  "https://wa.me/56956453047?text=" +
+  WHATSAPP_BASE +
+  "?text=" +
   encodeURIComponent(
     "Hola Cynthia, quiero información sobre una propiedad"
   )

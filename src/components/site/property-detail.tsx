@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import type { Property } from "@/data/properties"
 import { properties } from "@/data/properties"
-import { WHATSAPP_URL } from "@/components/site/whatsapp"
+import { WHATSAPP_BASE } from "@/components/site/whatsapp"
 import { GalleryModal } from "@/components/site/gallery-modal"
 
 const FAVORITES_KEY = "fontecilla_favorites"
@@ -60,16 +60,9 @@ export function PropertyDetailPage() {
   ))
 
   const [property] = useState<Property | undefined>(
-    properties.find((p) => p.slug === slug) ??
-      properties.find(
-        (p) =>
-          p.slug ===
-          (p.title ?? "propiedad")
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, "-")
-            .replace(/^-+|-+$/g, ""),
-      ),
+    properties.find((p) => p.slug === slug),
   )
+  const [galleryOpen, setGalleryOpen] = useState(false)
 
   useEffect(() => {
     const handleUpdate = () => setIsFav(getFavorites().includes(property?.id ?? ""))
@@ -110,14 +103,14 @@ export function PropertyDetailPage() {
   }
 
   const handleWhatsApp = () => {
+    const code = property.code ? ` (código ${property.code})` : ""
     const msg = encodeURIComponent(
-      `Hola, me interesa la propiedad "${property.title}" (${property.zone}). ¿Podrían información?`,
+      `Hola, me interesa la propiedad "${property.title}" en ${property.zone}${code}. ¿Podrían darme más información?`,
     )
-    window.open(`${WHATSAPP_URL}?text=${msg}`, "_blank")
+    window.open(`${WHATSAPP_BASE}?text=${msg}`, "_blank")
   }
 
   const similar = similarProperties(property)
-  const [galleryOpen, setGalleryOpen] = useState(false)
 
   return (
     <section className="scroll-mt-20">
@@ -182,10 +175,15 @@ export function PropertyDetailPage() {
                 {property.operation}
               </Badge>
               {property.tag && <Badge>{property.tag}</Badge>}
+              {property.code && (
+                <span className="text-xs font-medium tracking-wider text-muted-foreground">
+                  Código {property.code}
+                </span>
+              )}
             </div>
 
             <p className="mb-4 text-sm text-muted-foreground">
-              {property.zone} · {property.m2} m² · {property.bedrooms} dorms{" "}
+              {property.address ?? property.zone} · {property.m2} m² · {property.bedrooms} dorms{" "}
               {property.bathrooms > 1 ? "· " + property.bathrooms + " baños" : "· 1 baño"}
             </p>
 
@@ -221,8 +219,13 @@ export function PropertyDetailPage() {
             <div className="mb-8 rounded-xl border border-border/60 bg-card p-6 shadow-lg">
               <h3 className="mb-3 font-display text-lg font-bold">Descripción</h3>
               <p className="text-muted-foreground">
-                {property.title}
+                {property.description ?? property.title}
               </p>
+              {property.totalImages && (
+                <p className="mt-4 text-sm text-muted-foreground">
+                  Galería con {property.gallery.length} de {property.totalImages} fotografías de la publicación original.
+                </p>
+              )}
             </div>
 
             <div className="mb-8">
@@ -234,6 +237,13 @@ export function PropertyDetailPage() {
                     WhatsApp
                   </span>
                 </Button>
+                {property.sourceUrl && (
+                  <Button asChild variant="outline" className="w-full sm:w-auto">
+                    <a href={property.sourceUrl} target="_blank" rel="noopener noreferrer">
+                      Ver publicación original
+                    </a>
+                  </Button>
+                )}
               </div>
             </div>
           </main>
@@ -245,6 +255,14 @@ export function PropertyDetailPage() {
                 <dt className="text-muted-foreground">Ubicación</dt>
                 <dd className="font-medium">{property.zone}</dd>
               </div>
+              {property.address && (
+                <div className="flex justify-between gap-3 py-2">
+                  <dt className="text-muted-foreground">Dirección</dt>
+                  <dd className="max-w-[60%] text-right font-medium">
+                    {property.address}
+                  </dd>
+                </div>
+              )}
               <div className="flex justify-between py-2">
                 <dt className="text-muted-foreground">Superficie</dt>
                 <dd className="font-medium">{property.m2} m²</dd>
@@ -271,14 +289,8 @@ export function PropertyDetailPage() {
               </div>
             </dl>
 
-            <Button
-              asChild
-              className="mt-6 w-full"
-              onClick={handleWhatsApp}
-            >
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-                Contactar por WhatsApp
-              </a>
+            <Button className="mt-6 w-full" onClick={handleWhatsApp}>
+              Contactar por WhatsApp
             </Button>
 
             {similar.length > 0 && (
