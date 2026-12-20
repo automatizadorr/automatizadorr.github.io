@@ -168,3 +168,50 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Cyberpunk neon effects */
+.neon-text {
+    color: #00214a;
+    text-shadow: 
+        0 0 5px rgba(34, 211, 255, 0.7),
+        0 0 10px rgba(34, 211, 255, 0.5),
+        0 0 15px rgba(56, 189, 255, 0.3),
+        0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.neon-text:hover {
+    text-shadow: 
+        0 0 10px rgba(34, 211, 255, 0.9),
+        0 0 20px rgba(34, 211, 255, 0.7),
+        0 0 30px rgba(56, 189, 255, 0.5),
+        0 0 40px rgba(0, 0, 0, 0.2);
+    animation: neon-flicker 3s ease-in-out infinite alternate;
+}
+
+@keyframes neon-flicker {
+    0%, 100% {
+        opacity: 1;
+        text-shadow: 
+            0 0 5px rgba(34, 211, 255, 0.7),
+            0 0 10px rgba(34, 211, 255, 0.5),
+            0 0 15px rgba(56, 189, 255, 0.3),
+            0 0 20px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        opacity: 0.95;
+        text-shadow: 
+            0 0 8px rgba(34, 211, 255, 0.9),
+            0 0 16px rgba(34, 211, 255, 0.7),
+            0 0 24px rgba(56, 189, 255, 0.5),
+            0 0 32px rgba(0, 0, 0, 0.2);
+    }
+}
+
+/* Cyberpunk particle glow */
+.shadow-cyan-500\/20 {
+    box-shadow: 0 0 10px rgba(34, 211, 255, 0.2);
+}
+
+.shadow-cyan-500\/30 {
+    box-shadow: 0 0 15px rgba(34, 211, 255, 0.3);
+}

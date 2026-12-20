@@ -2,7 +2,7 @@
 import { Menu } from "lucide-react"
 import { Link, useLocation } from "react-router-dom"
 
-import { WHATSAPP_URL, WhatsAppIcon } from "@/components/site/whatsapp"
+import { IAIndicatorIcon, WhatsAppIcon } from "@/components/site/whatsapp"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -18,6 +18,8 @@ const links = [
   { label: "Testimonios", to: "/testimonios" },
   { label: "Contacto", to: "/contacto" },
 ]
+
+const WHATSAPP_URL = "https://wa.me/12029087457"
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -35,29 +37,39 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 bg-primary transition-shadow duration-300 ${
-        scrolled ? "border-b border-white/10 shadow-lg" : ""
+      className={`fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur-sm transition-shadow duration-300 ${
+        scrolled ? "border-b border-accent/20 shadow-cyan-500/20" : ""
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2.5" aria-label="Fontecilla Propiedades, ir al inicio">
-          <img 
-            src="/logo-main.gif" 
-            alt="Fontecilla Propiedades" 
-            className="size-9"
-            onError={(e) => {
-              // Fallback al texto si el GIF falla
-              const span = document.createElement('span');
-              span.className = 'flex size-9 items-center justify-center rounded-lg bg-accent';
-              span.innerHTML = '<span class="font-display text-lg leading-none font-bold text-accent-foreground">F</span>';
-              e.currentTarget.parentNode?.replaceChild(span, e.currentTarget);
-            }}
-          />
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 border-b border-gray-200">
+        
+        {/* Cyberpunk glowing line */}
+        <div className="absolute inset-y-0 left-0 w-1 overflow-hidden">
+          <div className="absolute inset-y-0 w-px bg-gradient-to-b from-cyan-500 via-purple-500 to-pink-500 shadow-[0_0_20px_rgba(34,211,255,0.5)]"></div>
+        </div>
+        
+        <Link to="/" className="flex items-center gap-2.5 relative z-10" aria-label="Fontecilla Propiedades, ir al inicio">
+          <div className="relative group">
+            <img 
+              src="/logo-main.gif" 
+              alt="Fontecilla Propiedades" 
+              className="size-9 relative z-10"
+              onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+                // Fallback al texto si el GIF falla
+                const span = document.createElement('span');
+                span.className = 'flex size-9 items-center justify-center rounded-lg bg-accent';
+                span.innerHTML = '<span class="font-display text-lg leading-none font-bold text-accent-foreground">F</span>';
+                e.currentTarget.parentNode?.replaceChild(span, e.currentTarget);
+              }}
+            />
+            {/* Cyberpunk glow effect */}
+            <div className="absolute -inset-2 rounded-lg bg-gradient-to-r from-cyan-500 to-purple-500 opacity-0 group-hover:opacity-30 transition-opacity duration-300 blur-sm"></div>
+          </div>
           <span className="text-left leading-none">
-            <span className="block font-display text-xl font-bold text-white">
+            <span className="block font-display text-xl font-bold text-[#00214A] neon-text">
               Fontecilla
             </span>
-            <span className="block text-[0.6rem] font-semibold tracking-[0.28em] text-primary-foreground/60">
+            <span className="block text-[0.6rem] font-semibold tracking-[0.28em] text-gray-600">
               PROPIEDADES
             </span>
           </span>
@@ -68,13 +80,17 @@ export function Navbar() {
             <li key={link.to}>
               <Link
                 to={link.to}
-                className={`text-sm font-medium transition-colors hover:text-white ${
+                className={`text-sm font-medium transition-all duration-300 relative px-2 py-1 rounded-md hover:text-cyan-600 ${
                   location.pathname === link.to
-                    ? "text-white"
-                    : "text-primary-foreground/80"
+                    ? "text-cyan-600 font-semibold"
+                    : "text-gray-700 hover:text-cyan-600"
                 }`}
               >
                 {link.label}
+                {/* Hover underline animation */}
+                <span className={`absolute bottom-0 left-0 h-0.5 bg-cyan-500 transition-all duration-300 ${
+                  location.pathname === link.to ? "w-full" : "w-0 group-hover:w-full"
+                }`}></span>
               </Link>
             </li>
           ))}
@@ -83,17 +99,19 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <Button
             asChild
-            className="hidden bg-accent font-semibold text-accent-foreground hover:bg-accent/90 sm:inline-flex"
+            className="hidden group overflow-hidden bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-semibold hover:from-cyan-600 hover:to-purple-600 transition-all duration-300 shadow-[0_0_10px_rgba(34,211,255,0.5)] hover:shadow-[0_0_20px_rgba(34,211,255,0.7)] sm:inline-flex"
           >
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Escríbenos por WhatsApp"
+              aria-label="Escríbenos por WhatsApp 24/7 IA - Asistente Hunama IA"
+              className="flex items-center gap-2"
             >
-              <WhatsAppIcon className="size-4" />
-              <span className="hidden xl:inline">+56 9 5645 3047</span>
-              <span className="xl:hidden">WhatsApp</span>
+              <IAIndicatorIcon className="size-4 animate-pulse" />
+              <WhatsAppIcon className="size-4 group-hover:scale-110 transition-transform duration-300" />
+              <span className="hidden xl:inline">+1 202-908-7457</span>
+              <span className="xl:hidden">IA 24/7</span>
             </a>
           </Button>
 
@@ -102,15 +120,15 @@ export function Navbar() {
               <Button
                 variant="outline"
                 size="icon"
-                className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white lg:hidden"
+                className="border-cyan-500/30 bg-white/80 text-cyan-600 hover:bg-cyan-500 hover:text-white lg:hidden shadow-[0_0_10px_rgba(34,211,255,0.3)] transition-all duration-300"
                 aria-label="Abrir menú"
               >
                 <Menu className="size-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-72">
+            <SheetContent side="right" className="w-72 bg-white border-l border-cyan-500/20">
               <SheetHeader>
-                <SheetTitle className="text-left font-display text-lg">
+                <SheetTitle className="text-left font-display text-2xl text-[#00214A] neon-text">
                   Fontecilla Propiedades
                 </SheetTitle>
               </SheetHeader>
@@ -119,7 +137,7 @@ export function Navbar() {
                   <Link
                     to="/"
                     onClick={() => setOpen(false)}
-                    className="rounded-md px-3 py-2.5 text-left text-base font-medium transition-colors hover:bg-muted"
+                    className="rounded-md px-3 py-2.5 text-left text-base font-medium transition-all duration-300 hover:text-cyan-600 hover:bg-cyan-50"
                   >
                     Inicio
                   </Link>
@@ -129,18 +147,19 @@ export function Navbar() {
                     key={link.to}
                     to={link.to}
                     onClick={() => setOpen(false)}
-                    className="rounded-md px-3 py-2.5 text-left text-base font-medium transition-colors hover:bg-muted"
+                    className="rounded-md px-3 py-2.5 text-left text-base font-medium transition-all duration-300 hover:text-cyan-600 hover:bg-cyan-50"
                   >
                     {link.label}
                   </Link>
                 ))}
                 <Button
                   asChild
-                  className="mt-3 bg-accent font-semibold text-accent-foreground hover:bg-accent/90"
+                  className="mt-3 w-full bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-semibold hover:from-cyan-600 hover:to-purple-600 transition-all duration-300 shadow-[0_0_10px_rgba(34,211,255,0.5)]"
                 >
                   <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                    <IAIndicatorIcon className="size-4 mr-2 animate-pulse" />
                     <WhatsAppIcon className="size-4" />
-                    WhatsApp +56 9 5645 3047
+                    IA 24/7 +1 202-908-7457
                   </a>
                 </Button>
               </nav>
