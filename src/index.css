@@ -215,3 +215,22 @@
 .shadow-cyan-500\/30 {
     box-shadow: 0 0 15px rgba(34, 211, 255, 0.3);
 }
+
+/* Neon red text for brand title */
+.neon-red-text {
+    color: #B00911;
+    text-shadow: 
+        0 0 3px rgba(176, 9, 17, 0.7),
+        0 0 6px rgba(176, 9, 17, 0.5),
+        0 0 9px rgba(176, 9, 17, 0.3),
+        0 0 12px rgba(0, 0, 0, 0.3);
+}
+
+.neon-red-text:hover {
+    color: #B00911;
+    text-shadow: 
+        0 0 6px rgba(176, 9, 17, 0.9),
+        0 0 12px rgba(176, 9, 17, 0.7),
+        0 0 18px rgba(176, 9, 17, 0.5),
+        0 0 24px rgba(0, 0, 0, 0.2);
+}
