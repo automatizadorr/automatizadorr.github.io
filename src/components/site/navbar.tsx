@@ -2,7 +2,6 @@
 import { Menu } from "lucide-react"
 import { Link, useLocation } from "react-router-dom"
 
-import { IAIndicatorIcon, WhatsAppIcon } from "@/components/site/whatsapp"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -18,8 +17,6 @@ const links = [
   { label: "Testimonios", to: "/testimonios" },
   { label: "Contacto", to: "/contacto" },
 ]
-
-const WHATSAPP_URL = "https://wa.me/12029087457"
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -37,53 +34,36 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur-sm transition-shadow duration-300 ${
-        scrolled ? "border-b border-accent/20 shadow-cyan-500/20" : ""
+      className={`fixed inset-x-0 top-0 z-50 bg-cream/95 backdrop-blur-sm transition-shadow duration-300 ${
+        scrolled ? "border-b border-navy/10 shadow-md shadow-navy/5" : ""
       }`}
     >
-      {/* IA WhatsApp flotante en esquina superior derecha */}
-      <a
-        href={WHATSAPP_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat IA 24/7 - Asistente Hunama IA - WhatsApp +1 202-9087457"
-        className="fixed top-4 right-4 z-[60] flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 px-3 py-2 text-white font-semibold text-sm shadow-[0_0_15px_rgba(34,211,255,0.5)] hover:scale-105 transition-all duration-300"
-      >
-        <IAIndicatorIcon className="size-4 animate-pulse" />
-        <WhatsAppIcon className="size-4" />
-        <span className="hidden sm:inline">IA 24/7</span>
-      </a>
-      
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 border-b border-gray-200">
-        
-        {/* Cyberpunk glowing line - estilo azul */}
-        <div className="absolute inset-y-0 left-0 w-1 overflow-hidden">
-          <div className="absolute inset-y-0 w-px bg-gradient-to-b from-blue-500 via-cyan-500 to-blue-700 shadow-[0_0_20px_rgba(34,211,255,0.5)]"></div>
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Línea de acento del brand (rojo característico) */}
+        <div className="absolute inset-y-0 left-0 w-1 overflow-hidden" aria-hidden="true">
+          <div className="absolute inset-y-0 w-px bg-gradient-to-b from-[#B00911] via-[#C9A227] to-[#B00911]" />
         </div>
-        
-        <Link to="/" className="flex items-center gap-2.5 relative z-10" aria-label="Fontecilla Propiedades, ir al inicio">
-          <div className="relative group">
-            <img 
-              src="/logo-main.gif" 
-              alt="Fontecilla Propiedades" 
-              className="size-9 relative z-10"
-              onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
-                // Fallback al texto si el GIF falla
-                const span = document.createElement('span');
-                span.className = 'flex size-9 items-center justify-center rounded-lg bg-accent';
-                span.innerHTML = '<span class="font-display text-lg leading-none font-bold text-accent-foreground">F</span>';
-                e.currentTarget.parentNode?.replaceChild(span, e.currentTarget);
-              }}
-            />
-            {/* Cyberpunk blue glow effect */}
-            <div className="absolute -inset-2 rounded-lg bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500 opacity-0 group-hover:opacity-30 transition-opacity duration-300 blur-sm shadow-[0_0_10px_rgba(34,211,255,0.5)]"></div>
-          </div>
+
+        <Link to="/" className="flex items-center gap-2.5" aria-label="Fontecilla Propiedades, ir al inicio">
+          <img
+            src="/logo-main.gif"
+            alt="Fontecilla Propiedades"
+            className="size-9"
+            onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+              // Fallback al texto si el GIF falla
+              const span = document.createElement("span")
+              span.className =
+                "flex size-9 items-center justify-center rounded-lg bg-[#B00911]"
+              span.innerHTML =
+                '<span class="font-display text-lg leading-none font-bold text-[#F5EFE0]">F</span>'
+              e.currentTarget.parentNode?.replaceChild(span, e.currentTarget)
+            }}
+          />
           <span className="text-left leading-none">
-            {/* Título Fontecilla en rojo característico y PROPIEDADES en azul */}
-            <span className="block font-display text-xl font-bold text-[#B00911] neon-red-text">
+            <span className="block font-display text-xl font-bold text-[#00214A]">
               Fontecilla
             </span>
-            <span className="block text-[0.6rem] font-semibold tracking-[0.28em] text-cyan-600">
+            <span className="block text-[0.6rem] font-semibold tracking-[0.28em] text-[#B00911]">
               PROPIEDADES
             </span>
           </span>
@@ -94,17 +74,18 @@ export function Navbar() {
             <li key={link.to}>
               <Link
                 to={link.to}
-                className={`text-sm font-medium transition-all duration-300 relative px-2 py-1 rounded-md hover:text-cyan-600 ${
+                className={`group relative text-sm font-medium transition-colors duration-200 ${
                   location.pathname === link.to
-                    ? "text-cyan-600 font-semibold"
-                    : "text-gray-700 hover:text-cyan-600"
+                    ? "text-[#B00911]"
+                    : "text-[#00214A]/80 hover:text-[#00214A]"
                 }`}
               >
                 {link.label}
-                {/* Hover underline animation - estilo cyberpunk azul */}
-                <span className={`absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 transition-all duration-300 ${
-                  location.pathname === link.to ? "w-full" : "w-0 group-hover:w-full"
-                }`}></span>
+                <span
+                  className={`absolute -bottom-1 left-0 h-0.5 bg-[#B00911] transition-all duration-300 ${
+                    location.pathname === link.to ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
+                />
               </Link>
             </li>
           ))}
@@ -116,15 +97,15 @@ export function Navbar() {
             <Button
               variant="outline"
               size="icon"
-              className="border-cyan-500/30 bg-white/80 text-cyan-600 hover:bg-cyan-500 hover:text-white lg:hidden shadow-[0_0_10px_rgba(34,211,255,0.3)] transition-all duration-300"
+              className="border-[#00214A]/20 bg-transparent text-[#00214A] hover:bg-[#00214A]/5 hover:text-[#00214A] lg:hidden"
               aria-label="Abrir menú"
             >
               <Menu className="size-5" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-72 bg-white border-l border-cyan-500/20">
+          <SheetContent side="right" className="w-72 bg-cream">
             <SheetHeader>
-              <SheetTitle className="text-left font-display text-2xl text-[#B00911] neon-red-text">
+              <SheetTitle className="text-left font-display text-2xl text-[#00214A]">
                 Fontecilla Propiedades
               </SheetTitle>
             </SheetHeader>
@@ -133,7 +114,7 @@ export function Navbar() {
                 <Link
                   to="/"
                   onClick={() => setOpen(false)}
-                  className="rounded-md px-3 py-2.5 text-left text-base font-medium transition-all duration-300 hover:text-cyan-600 hover:bg-cyan-50"
+                  className="rounded-md px-3 py-2.5 text-left text-base font-medium transition-colors hover:bg-[#00214A]/5 hover:text-[#B00911]"
                 >
                   Inicio
                 </Link>
@@ -143,7 +124,7 @@ export function Navbar() {
                   key={link.to}
                   to={link.to}
                   onClick={() => setOpen(false)}
-                  className="rounded-md px-3 py-2.5 text-left text-base font-medium transition-all duration-300 hover:text-cyan-600 hover:bg-cyan-50"
+                  className="rounded-md px-3 py-2.5 text-left text-base font-medium transition-colors hover:bg-[#00214A]/5 hover:text-[#B00911]"
                 >
                   {link.label}
                 </Link>

@@ -17,9 +17,9 @@ export function WhatsAppIcon({ className }: { className?: string }) {
 
 export function IAIndicatorIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
-      <circle cx="12" cy="12" r="10" stroke="#00BFFF" strokeWidth="1.5"/>
-      <path d="M8 12h8M12 8v8" stroke="#00BFFF"/>
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M8 12h8M12 8v8" />
     </svg>
   )
 }
