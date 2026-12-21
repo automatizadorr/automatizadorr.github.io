@@ -46,8 +46,8 @@ export function Navbar() {
         href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat IA 24/7 - Asistente Hunama IA - WhatsApp +1 202-908-7457"
-        className="fixed top-4 right-4 z-[60] flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500 px-3 py-2 text-white font-semibold text-sm shadow-[0_0_15px_rgba(34,211,255,0.5)] hover:scale-105 transition-all duration-300"
+        aria-label="Chat IA 24/7 - Asistente Hunama IA - WhatsApp +1 202-9087457"
+        className="fixed top-4 right-4 z-[60] flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 px-3 py-2 text-white font-semibold text-sm shadow-[0_0_15px_rgba(34,211,255,0.5)] hover:scale-105 transition-all duration-300"
       >
         <IAIndicatorIcon className="size-4 animate-pulse" />
         <WhatsAppIcon className="size-4" />
@@ -56,7 +56,7 @@ export function Navbar() {
       
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 border-b border-gray-200">
         
-        {/* Cyberpunk glowing line */}
+        {/* Cyberpunk glowing line - estilo azul */}
         <div className="absolute inset-y-0 left-0 w-1 overflow-hidden">
           <div className="absolute inset-y-0 w-px bg-gradient-to-b from-blue-500 via-cyan-500 to-blue-700 shadow-[0_0_20px_rgba(34,211,255,0.5)]"></div>
         </div>
@@ -75,10 +75,11 @@ export function Navbar() {
                 e.currentTarget.parentNode?.replaceChild(span, e.currentTarget);
               }}
             />
-            {/* Cyberpunk glow effect */}
-            <div className="absolute -inset-2 rounded-lg bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500 opacity-0 group-hover:opacity-30 transition-opacity duration-300 blur-sm"></div>
+            {/* Cyberpunk blue glow effect */}
+            <div className="absolute -inset-2 rounded-lg bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500 opacity-0 group-hover:opacity-30 transition-opacity duration-300 blur-sm shadow-[0_0_10px_rgba(34,211,255,0.5)]"></div>
           </div>
           <span className="text-left leading-none">
+            {/* Título Fontecilla en rojo característico y PROPIEDADES en azul */}
             <span className="block font-display text-xl font-bold text-[#B00911] neon-red-text">
               Fontecilla
             </span>
@@ -100,8 +101,8 @@ export function Navbar() {
                 }`}
               >
                 {link.label}
-                {/* Hover underline animation */}
-                <span className={`absolute bottom-0 left-0 h-0.5 bg-cyan-500 transition-all duration-300 ${
+                {/* Hover underline animation - estilo cyberpunk azul */}
+                <span className={`absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 transition-all duration-300 ${
                   location.pathname === link.to ? "w-full" : "w-0 group-hover:w-full"
                 }`}></span>
               </Link>
@@ -109,76 +110,47 @@ export function Navbar() {
           ))}
         </ul>
 
-        {/* WhatsApp IA solo en desktop */}
-        <div className="hidden sm:flex items-center gap-3">
-          <Button
-            asChild
-            className="bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500 text-white font-semibold hover:from-cyan-600 hover:to-purple-600 transition-all duration-300 shadow-[0_0_10px_rgba(34,211,255,0.5)] hover:shadow-[0_0_20px_rgba(34,211,255,0.7)]"
-          >
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Escríbenos por WhatsApp 24/7 IA - Asistente Hunama IA"
-              className="flex items-center gap-2"
+        {/* Menú móvil */}
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild>
+            <Button
+              variant="outline"
+              size="icon"
+              className="border-cyan-500/30 bg-white/80 text-cyan-600 hover:bg-cyan-500 hover:text-white lg:hidden shadow-[0_0_10px_rgba(34,211,255,0.3)] transition-all duration-300"
+              aria-label="Abrir menú"
             >
-              <IAIndicatorIcon className="size-4 animate-pulse" />
-              <WhatsAppIcon className="size-4" />
-              +1 202-908-7457
-            </a>
-          </Button>
-
-          <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger asChild>
-              <Button
-                variant="outline"
-                size="icon"
-                className="border-cyan-500/30 bg-white/80 text-cyan-600 hover:bg-cyan-500 hover:text-white lg:hidden shadow-[0_0_10px_rgba(34,211,255,0.3)] transition-all duration-300"
-                aria-label="Abrir menú"
-              >
-                <Menu className="size-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-72 bg-white border-l border-cyan-500/20">
-              <SheetHeader>
-                <SheetTitle className="text-left font-display text-2xl text-[#B00911] neon-red-text">
-                  Fontecilla Propiedades
-                </SheetTitle>
-              </SheetHeader>
-              <nav className="flex flex-col gap-2 px-4">
-                {!isHome && (
-                  <Link
-                    to="/"
-                    onClick={() => setOpen(false)}
-                    className="rounded-md px-3 py-2.5 text-left text-base font-medium transition-all duration-300 hover:text-cyan-600 hover:bg-cyan-50"
-                  >
-                    Inicio
-                  </Link>
-                )}
-                {links.map((link) => (
-                  <Link
-                    key={link.to}
-                    to={link.to}
-                    onClick={() => setOpen(false)}
-                    className="rounded-md px-3 py-2.5 text-left text-base font-medium transition-all duration-300 hover:text-cyan-600 hover:bg-cyan-50"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-                <Button
-                  asChild
-                  className="mt-3 w-full bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500 text-white font-semibold hover:from-cyan-600 hover:to-purple-600 transition-all duration-300 shadow-[0_0_10px_rgba(34,211,255,0.5)]"
+              <Menu className="size-5" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right" className="w-72 bg-white border-l border-cyan-500/20">
+            <SheetHeader>
+              <SheetTitle className="text-left font-display text-2xl text-[#B00911] neon-red-text">
+                Fontecilla Propiedades
+              </SheetTitle>
+            </SheetHeader>
+            <nav className="flex flex-col gap-2 px-4">
+              {!isHome && (
+                <Link
+                  to="/"
+                  onClick={() => setOpen(false)}
+                  className="rounded-md px-3 py-2.5 text-left text-base font-medium transition-all duration-300 hover:text-cyan-600 hover:bg-cyan-50"
                 >
-                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-                    <IAIndicatorIcon className="size-4 mr-2 animate-pulse" />
-                    <WhatsAppIcon className="size-4" />
-                    IA 24/7
-                  </a>
-                </Button>
-              </nav>
-            </SheetContent>
-          </Sheet>
-        </div>
+                  Inicio
+                </Link>
+              )}
+              {links.map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  onClick={() => setOpen(false)}
+                  className="rounded-md px-3 py-2.5 text-left text-base font-medium transition-all duration-300 hover:text-cyan-600 hover:bg-cyan-50"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </SheetContent>
+        </Sheet>
       </nav>
     </header>
   )
